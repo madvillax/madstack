@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'categories.contains(link("Exams"))'
+    - '!file.inFolder("Templates")'
+formulas:
+  days_left: 'if(start, (date(start) - today()).days, "")'
+properties:
+  note.start:
+    displayName: Exam day
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: table
+    name: Upcoming
+    filters:
+      and:
+        - '!start.isEmpty()'
+        - 'date(start) >= today()'
+    order: [file.name, course, start, formula.days_left, target]
+    sort:
+      - property: start
+        direction: ASC
+  - type: table
+    name: Results
+    filters: '!result.isEmpty()'
+    order: [file.name, course, start, target, result]

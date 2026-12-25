@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'categories.contains(link("Projects"))'
+    - '!file.inFolder("Templates")'
+formulas:
+  days_left: 'if(end, (date(end) - today()).days, "")'
+  quiet_days: '(now() - file.mtime).days.round(0)'
+properties:
+  note.next:
+    displayName: Next action
+  formula.days_left:
+    displayName: Days left
+  formula.quiet_days:
+    displayName: Days since edit
+views:
+  - type: table
+    name: Active
+    filters: 'status == "active"'
+    order: [file.name, next, end, formula.days_left, formula.quiet_days, goal]
+    sort:
+      - property: end
+        direction: ASC
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order: [file.name, status, end, goal]

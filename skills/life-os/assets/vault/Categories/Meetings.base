@@ -1,0 +1,11 @@
+filters:
+  and:
+    - 'categories.contains(link("Meetings"))'
+    - '!file.inFolder("Templates")'
+views:
+  - type: table
+    name: Latest
+    order: [file.name, start, people, projects]
+    sort:
+      - property: start
+        direction: DESC
