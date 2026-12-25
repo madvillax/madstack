@@ -1,2 +1,74 @@
-# Skills & Plugins
-Directory for skills, plugins that I've created to get the most out of my agents.
+<p align="center">
+  <img src="assets/madstack.png" alt="madstack" width="100%">
+</p>
+
+Skills I've built to get the most out of my AI agents. Each one is a folder of plain Markdown in the open Agent Skills format, so it works with Claude, ChatGPT, Codex, Grok Bot and any other app that supports skills.
+
+| Skill | What it does |
+|---|---|
+| [**lockin**](lockin/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in Obsidian, Notion or a plain folder. |
+| [**lockin-squad**](lockin-squad/SKILL.md) | Splits lockin across several agents, so each one has a clear job and they don't talk over each other. |
+
+## Install
+
+```bash
+npx skills add madvillax/madstack
+```
+
+Just want one? Add its name:
+
+```bash
+npx skills add madvillax/madstack --skill lockin
+```
+
+You can also copy a folder into wherever your agent keeps its skills. If your app doesn't support skills, paste in `lockin/SKILL.md` and `lockin/references/onboarding.md` as custom instructions.
+
+## lockin
+
+Say **"set me up"** first. It asks which apps you use and how you like to work, saves the answers to a profile, and follows them from then on.
+
+After that, just talk to it:
+
+| Say | Get |
+|---|---|
+| "Plan my week" | A timetable built around your fixed hours, deadlines and energy |
+| "The exam moved to Friday" | Only the rest of the week rebuilt, showing what changed |
+| "Quiz me" | Questions on what's due, spaced so you remember it |
+| "Here are my meeting notes" | Decisions, and who does what by when |
+| "Spent 250 on food" | A logged expense and what's left this month |
+| "Weekly review" | What happened, what slipped, and one change to try |
+| "I'm stuck" | A guided reset day that ends with a direction and a plan for tomorrow |
+
+It asks before deleting, sending or rewriting anything of yours, and it keeps nudges to the limit you set.
+
+### Helper script
+
+Dates, clashes and sums are easy for an AI to get wrong, so [`lockin.sh`](lockin/scripts/lockin.sh) does them. It needs only a shell and `awk`, and runs on macOS, Linux, WSL and Git Bash.
+
+```bash
+sh lockin/scripts/lockin.sh init ~/Notes    # add starter files, never overwrites
+sh lockin/scripts/lockin.sh due ~/Notes     # what to recall today
+sh lockin/scripts/lockin.sh                 # every command
+```
+
+## lockin-squad
+
+One agent is enough for most people. Use this when you want several running at once. Start with two, and add more only when they earn it.
+
+| Role | Job |
+|---|---|
+| **Lead** | Your day, week, tasks and calendar. The only one that notifies you |
+| **Study** | Notes, quizzes and exam plans |
+| **Projects** | Goals, next actions and meeting follow-ups |
+| **Review** | Weekly, monthly and yearly reviews, and the reset day |
+| **Library** | Clippings, references and tidying up |
+
+It comes with ready-to-paste instructions for [Claude Duet](lockin-squad/references/claude-duet.md), [Grok Bot](lockin-squad/references/grok-bot.md), [ChatGPT dots](lockin-squad/references/chatgpt-dots.md), or [a mix of them](lockin-squad/references/mixed.md). Install `lockin` too, because it holds the methods.
+
+## Credits
+
+The ideas behind lockin come from:
+
+- **Steph Ango (kepano)**, [How I use Obsidian](https://stephango.com/vault), for notes and reviews
+- **Andrej Karpathy**, [advice to students](https://cs.stanford.edu/people/karpathy/advice.html), for studying and exams
+- **Dan Koe**, [How to fix your entire life in 1 day](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), for the reset day
