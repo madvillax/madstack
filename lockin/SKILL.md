@@ -1,13 +1,13 @@
 ---
 name: lockin
-description: Personal life management and learning system for any AI assistant, kept in Obsidian or Notion and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "lock in". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use lockin-squad as well.
+description: Personal life management and learning system for any AI assistant, kept in Obsidian or Notion and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "lock in". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use lockin-squad as well.
 ---
 
 # Lockin
 
 A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own app, so any AI can pick up where another stopped.
 
-The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": https://stephango.com/vault. The learning side comes from Andrej Karpathy's advice to students: https://cs.stanford.edu/people/karpathy/advice.html. Both describe what works *for them*. Treat their numbers and tastes as suggestions, and the user's answers as the rules.
+The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": https://stephango.com/vault. The learning side comes from Andrej Karpathy's advice to students: https://cs.stanford.edu/people/karpathy/advice.html. The reset day is adapted from Dan Koe: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1. They describe what works *for them*. Treat their numbers and tastes as suggestions, and the user's answers as the rules.
 
 ## Start of every session
 
@@ -31,6 +31,7 @@ If a setting you need is empty, ask for that one setting, save it and carry on. 
 | "start my day", "what now?", "I'm overloaded" | Morning start, load check | `references/planning.md` |
 | "plan my week", "make my timetable", "the exam moved" | Build or rebuild the timetable | `references/timetable.md` |
 | "help me decide", "new project", "goal", "habit" | Decisions, projects, goals, habits | `references/planning.md` |
+| "I'm stuck", "I don't know what I want", "reset my life" | Reset day, Direction page | `references/direction.md` |
 | "remember this", a stray thought, a link, "rate this" | Capture in one step | `references/obsidian.md` or `references/notion.md` |
 | "teach me", "quiz me", "notes for this lecture", "exam on the 12th" | Study notes, recall, exam plan | `references/learning.md` |
 | "let me explain it", "practise my talk" | Explain-back | `references/learning.md` |
@@ -41,10 +42,11 @@ If a setting you need is empty, ask for that one setting, save it and carry on. 
 
 Read only the file you need.
 
-## How the twelve goals are covered
+## How the thirteen goals are covered
 
 | Goal | Mechanism |
 |---|---|
+| Direction | A reset day and one page that links the year to tomorrow |
 | Active recall and retention | Questions before answers; graded recall on concept notes |
 | Consistency and habits | A small version of each habit; restart after a miss without guilt |
 | Knowledge capture and organisation | One-step capture; study, meeting and reference notes that link to each other |

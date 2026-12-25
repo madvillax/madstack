@@ -93,6 +93,8 @@ Work out the times from the profile and confirm them before creating anything:
 | Weekly review and new timetable | the evening before `week_start` | "Use lockin. Weekly review, then build next week's timetable." |
 | Monthly review and budget | first weekend of the month | "Use lockin. Monthly review." |
 
+Reset day check-ins are one-off reminders for that day, never a repeating schedule. Put the question itself in the reminder (`direction.md`).
+
 Start with two: the morning start and the weekly review. Add another when those have been useful for two weeks. Always state the timezone, run each task once by hand, and check the next run time the app shows. Background runs usually count against the user's plan limits.
 
 Each scheduled prompt must stand alone, because the run may not see this conversation. A run with nothing useful to say should end without a message.

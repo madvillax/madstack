@@ -26,7 +26,7 @@ One row per block, in the Timetable section of the week note. In Notion, one row
 4. **Place, in this order:**
    1. Work with a hard deadline, planned to finish a day early.
    2. Exam study, spread over days.
-   3. One block for each top goal, so urgent work never eats all of it.
+   3. One block for each top goal, so urgent work never eats all of it. The one-month project on the Direction page goes first, if there is one.
    4. Recall, short and daily.
    5. Everything else.
 5. **Where:** `deep` goes in `energy_peak`, in blocks of `focus_minutes` with breaks, and no more than two or three deep blocks in a row. `light` goes in the tired hours. Keep one evening or half-day empty.

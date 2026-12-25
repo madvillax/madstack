@@ -18,6 +18,7 @@ If the official Obsidian plugin (`obsidianmd/obsidian-skills`) is available, use
 | `Templates/` | Templates | You, rarely |
 | `Attachments/` | Images, audio, PDFs | Both |
 | `Lockin/` | Profile, log, mistakes, AI drafts | You |
+| `Lockin/Direction.md` | What the user is aiming for | The user; you save their words |
 | `Money/` | Budget and monthly expenses, only if `money: on` | You |
 
 `Lockin/` and `Money/` are this skill's additions. They keep AI text and spending apart from the user's own notes. The rest follows kepano's layout. If the user already has a vault, **fit into it**: map these places to what they have, write the mapping in the profile, and don't reorganise anything unless they ask.

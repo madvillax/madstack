@@ -29,7 +29,7 @@ Collect first, so the user isn't asked for facts that are already in the vault: 
 Show it in about ten lines, then ask:
 
 1. What went better than expected, and why?
-2. What slipped? Was the plan too big, the time wrong, or did you not want to do it?
+2. What slipped? Was the plan too big, the time wrong, or did you not want to do it? If the same thing slipped two weeks in a row, ask once, without blame: "What does not doing it protect you from?"
 3. What will you do differently next week? One thing.
 
 Then plan the new week and its timetable. Use what really happened: if deep blocks after 21:00 failed three weeks in a row, stop placing them there. Write the one change as a line that can be checked next time, and check it.
@@ -41,7 +41,7 @@ Then plan the new week and its timetable. Use what really happened: if deep bloc
 Read the weekly notes, not the raw days. Ask:
 
 1. Which moments would you want to remember in ten years?
-2. Which goal moved, which didn't, and does it still deserve a place?
+2. Which goal moved, which didn't, and does it still deserve a place? With a Direction page: was the one-month project finished, and what is next month's?
 3. What did you learn that you can now use or explain?
 4. What drained you? Can you drop, shorten or hand over some of it?
 5. Which setting in your profile is wrong now?
@@ -60,7 +60,7 @@ Read the monthly notes. Kepano uses his own set of 40 questions, linked from htt
 5. What did you keep doing only out of habit?
 6. What would make next year good even if nothing impressive happened?
 
-End with one to three goals and a list of things to stop.
+End with one to three goals and a list of things to stop. Then read the Direction page together, or offer the reset day if there isn't one (`direction.md`).
 
 ## Progress check ("how am I doing?")
 

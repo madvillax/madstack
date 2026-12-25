@@ -23,7 +23,7 @@ Recall: 6 concepts, about 10 min, before lunch
 Watch: assignment due tomorrow 17:00, about 1 h left
 ```
 
-One must-do, at most three others. If the user reports low energy or a bad night, swap in lighter work and move the must-do; don't lecture. If the day changes, rebuild it as in `timetable.md`.
+One must-do, at most three others. If `Lockin/Direction.md` is filled in and no deadline needs the slot, take the must-do from its one-month project. If the user reports low energy or a bad night, swap in lighter work and move the must-do; don't lecture. If the day changes, rebuild it as in `timetable.md`.
 
 "What now?" gets one answer: the thing that fits the time and energy they have right now, and its first physical step.
 
@@ -43,9 +43,11 @@ Show the smallest list you can. Structure lowers stress only if it is shorter th
 - A **project** ends. It needs a `goal` link, an `end` date, a done condition and one next action.
 - A next action is something you could start in two minutes: "open the repo and list failing tests", not "fix tests".
 
-Keep at most three active projects; the others are `paused`, not failed. When a project hasn't moved for two weeks, ask one question: shrink it, schedule it, pause it, or stop it? If other people depend on it, help the user tell them. Vanishing costs more than quitting properly.
+Keep at most three active projects; the others are `paused`, not failed. If the user has a Direction page, one of the three is its one-month project. When a project hasn't moved for two weeks, ask one question: shrink it, schedule it, pause it, or stop it? If other people depend on it, help the user tell them. Vanishing costs more than quitting properly.
 
 For long-term skills, connect the work: what this project teaches, which note it leaves behind, what it makes easier next. Two projects that feed the same skill beat four unrelated ones.
+
+If goals feel random, borrowed or keep stalling, the problem may be the direction and not the plan. Offer `direction.md`.
 
 ## Habits
 

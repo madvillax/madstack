@@ -1,6 +1,6 @@
 ---
 name: lockin-squad
-description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one set of notes in Obsidian or Notion. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, or when agents repeat each other, lose context or send too many messages. Pairs with the lockin skill, which holds the study, planning and review methods.
+description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one set of notes in Obsidian or Notion. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, wants to run a reset day across agents, or when agents repeat each other, lose context or send too many messages. Pairs with the lockin skill, which holds the study, planning and review methods.
 ---
 
 # Lockin Squad
@@ -35,11 +35,11 @@ Do these in order. Confirm before creating bots, channels or schedules.
 
 | Role | Job | Owns (only it writes these) | Regular output |
 |---|---|---|---|
-| **Lead** | Day, week and timetable, capture, sorting requests, decisions, expenses, all notifications | Week notes and timetable, the task list, the Lockin calendar, new captures, Decision notes, `Money/`, Profile, Board | Morning start, day close, new timetable each week |
+| **Lead** | Day, week and timetable, capture, sorting requests, decisions, expenses, all notifications | Week notes and timetable, the task list, the Lockin calendar, reset day check-ins, new captures, Decision notes, `Money/`, Profile, Board | Morning start, day close, new timetable each week |
 | **Study** | Lecture and reading notes, teaching, recall, exam plans, explain-back | Course, Exam and Concept notes, Mistakes | Quiz on what is due |
 | **Projects** | Goals, projects, next actions, stuck work, meeting notes and follow-ups | Project, Goal and Meeting notes | One status line in each project note before the weekly review |
 | **Library** | Clippings, references, ratings, links, tidy-up | `References/`, `Clippings/`, `Categories/`, `Templates/` | Monthly notes report |
-| **Review** | Weekly, monthly and yearly reviews, habits, gaps, month-end budget summary | Month and Year notes, the Review section of the week note | Weekly review |
+| **Review** | Weekly, monthly and yearly reviews, reset day, habits, gaps, month-end budget summary | Month and Year notes, Direction, the Review section of the week note | Weekly review |
 
 Optional, only for a real need: **Speaking** (explain-back, interview and language practice; hands errors to Study) and **Career** (applications, contacts, portfolio; owns its own project notes).
 
@@ -49,10 +49,18 @@ The week note is the one note with two writers, at different times: Lead during 
 
 **Money is read by two roles only:** Lead logs it, Review reads monthly totals. Tell the others not to open it. A separate Money role is worth it only if the user wants to talk about spending often; it then takes over `Money/` from the Lead.
 
-How the twelve goals are shared:
+**A reset day has one host:** Review, or the Lead if there is no Review yet. The method is in `references/direction.md` of the `lockin` skill.
+
+1. The host asks the morning and evening questions in one private chat, and saves the Direction page in the user's words. Raw answers never go into Handoffs or the Board.
+2. The Lead sends the check-ins, at most three and inside `nudges`, and pauses other notifications that day except urgent ones.
+3. The host hands the one-year result and one-month project to Projects, which makes the notes, and tomorrow's actions to the Lead, who puts them in the timetable.
+4. Every agent may read Direction. Only the host edits it, and only with the user.
+
+How the thirteen goals are shared:
 
 | Goal | Main role | Helps |
 |---|---|---|
+| Direction | Review | Projects turns it into a goal and a project, Lead finds the time |
 | Active recall and retention | Study | |
 | Review and spaced reinforcement | Study | Lead finds the time |
 | Communication and explanation | Study, or Speaking | |

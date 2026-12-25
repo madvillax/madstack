@@ -54,7 +54,7 @@ A photo or screenshot of a class timetable is a fine answer to the "fixed" quest
 
 ## Round 4: learning and goals
 
-Skip the exam questions if they aren't studying for one.
+Skip the exam questions if they aren't studying for one. If they can't name a goal, leave it empty and offer the reset day in `direction.md` for another day.
 
 | Ask | Setting | Default | What the authors say |
 |---|---|---|---|

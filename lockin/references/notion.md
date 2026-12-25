@@ -9,6 +9,7 @@ One page called **Lockin**, with everything inside it. Create databases when the
 | Inside "Lockin" | Kind | Create it |
 |---|---|---|
 | Profile, Mistakes, Log | Pages | day 1 |
+| Direction | Page | first reset day |
 | Tasks, Weeks, Timetable | Databases | day 1 |
 | Notes (captures and journal) | Database | first capture |
 | Concepts, Courses, Exams | Databases | first course |
