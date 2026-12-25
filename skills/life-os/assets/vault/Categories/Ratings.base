@@ -1,0 +1,13 @@
+filters:
+  and:
+    - '!rating.isEmpty()'
+    - '!file.inFolder("Templates")'
+views:
+  - type: table
+    name: Best first
+    order: [file.name, categories, author, genre, rating, end]
+    sort:
+      - property: rating
+        direction: DESC
+      - property: file.name
+        direction: ASC

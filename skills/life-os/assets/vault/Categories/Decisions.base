@@ -1,0 +1,19 @@
+filters:
+  and:
+    - 'categories.contains(link("Decisions"))'
+    - '!file.inFolder("Templates")'
+views:
+  - type: table
+    name: Open
+    filters: 'status == "open"'
+    order: [file.name, end]
+    sort:
+      - property: end
+        direction: ASC
+  - type: table
+    name: To look back on
+    filters:
+      and:
+        - '!review.isEmpty()'
+        - 'date(review) <= today()'
+    order: [file.name, choice, confidence, review]

@@ -1,0 +1,32 @@
+filters:
+  and:
+    - 'categories.contains(link("Concepts"))'
+    - '!file.inFolder("Templates")'
+formulas:
+  days_left: 'if(due, (date(due) - today()).days, "")'
+properties:
+  note.recall:
+    displayName: Last recall
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: table
+    name: Due now
+    filters:
+      and:
+        - '!due.isEmpty()'
+        - 'date(due) <= today()'
+    order: [file.name, course, recall, due, formula.days_left]
+    sort:
+      - property: due
+        direction: ASC
+  - type: table
+    name: Weak spots
+    filters:
+      or:
+        - 'recall == "forgot"'
+        - 'recall == "hard"'
+    order: [file.name, course, recall, reviewed, due]
+  - type: table
+    name: All
+    order: [file.name, course, topics, interval, due]
