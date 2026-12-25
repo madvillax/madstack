@@ -3,14 +3,14 @@
 ## Notion
 
 1. The user connects Notion on each platform and signs in there. Nothing needs syncing.
-2. Each agent finds the **Life OS** page and reads Profile. If it finds two, stop and ask.
-3. Follow `references/notion.md` in the `life-os` skill for databases and properties. Only the role that owns a database adds properties to it.
+2. Each agent finds the **Lockin** page and reads Profile. If it finds two, stop and ask.
+3. Follow `references/notion.md` in the `lockin` skill for databases and properties. Only the role that owns a database adds properties to it.
 4. Keep Money on a page of its own. A connector may reach everything the user can, so instructions alone don't hide it. If the user wants a hard wall, use a workspace the agents aren't connected to.
 
 ## Tasks and calendar
 
 - Connect the task app and the calendar on the Lead's platform only. Other agents may get read access to the calendar, but not write access.
-- The user creates a calendar called "Life OS" (or the name in `calendar_name`).
+- The user creates a calendar called "Lockin" (or the name in `calendar_name`).
 - **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let the Lead write to Google Calendar; the blocks then show in Apple Calendar.
 - **Apple Reminders:** the Claude app on iPhone or iPad can add items when the user asks there. Don't count on scheduled cloud runs reaching it. If tasks must appear on their own, pick a task app with a connector.
 

@@ -1,12 +1,12 @@
 #!/bin/sh
-# Helper for the life-os skill. Needs only a POSIX shell and awk (macOS, Linux, WSL, Git Bash).
+# Helper for the lockin skill. Needs only a POSIX shell and awk (macOS, Linux, WSL, Git Bash).
 set -u
 LC_ALL=C
 export LC_ALL
 
 usage() {
   cat <<'EOF'
-Usage: sh life_os.sh COMMAND ... [--today YYYY-MM-DD]
+Usage: sh lockin.sh COMMAND ... [--today YYYY-MM-DD]
 
 Obsidian or any Markdown folder:
   init VAULT [--money]                     add the starter files, never overwrites
@@ -27,7 +27,7 @@ EOF
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
-TMP=$(mktemp -d "${TMPDIR:-/tmp}/lifeos.XXXXXX") || die "Can't create a temporary folder."
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/lockin.XXXXXX") || die "Can't create a temporary folder."
 trap 'rm -rf "$TMP"' EXIT
 trap 'exit 1' HUP INT TERM
 
@@ -321,7 +321,7 @@ cmd_check() {
     function bad(p, s) { sub(/^\.\//, "", p); msg[++m] = "- " p ": " s }
     { path[$1] = 1; if ($2 ~ /^(created|start|end|due|reviewed|review|published)$/ && $3 != "" && day($3) < 0) dates[$1 ": " $2] = $3 }
     END {
-      pf = "./Life OS/Profile.md"; top = 5
+      pf = "./Lockin/Profile.md"; top = 5
       if (pf in path) {
         if (v[pf, "rating_max"] ~ /^[0-9]+$/) top = v[pf, "rating_max"] + 0
         else if (v[pf, "rating_max"] != "") bad(pf, "rating_max is not a whole number")
@@ -433,11 +433,11 @@ cmd_ics() {
       printf "%s\r\n", s
     }
     function at(d, m,   x) { x = ds(d + int(m / 1440)); m %= 1440; gsub(/-/, "", x); return sprintf("%sT%02d%02d00", x, int(m / 60), m % 60) }
-    BEGIN { put("BEGIN:VCALENDAR"); put("VERSION:2.0"); put("PRODID:-//life-os//timetable//EN") }
+    BEGIN { put("BEGIN:VCALENDAR"); put("VERSION:2.0"); put("PRODID:-//lockin//timetable//EN") }
     rows($0) && D >= 0 && S >= 0 && F > S && T != "dropped" && T != "moved" && T != "done" && K != "sleep" {
       if (ENVIRON["ALL"] != 1 && (K == "fixed" || K == "rest")) next
-      put("BEGIN:VEVENT"); put("UID:" at(D, S) "-" (++u) "@life-os"); put("DTSTAMP:" ENVIRON["STAMP"])
-      put("DTSTART:" at(D, S)); put("DTEND:" at(D, F)); put("SUMMARY:" esc(W)); put("DESCRIPTION:life-os " K); put("END:VEVENT")
+      put("BEGIN:VEVENT"); put("UID:" at(D, S) "-" (++u) "@lockin"); put("DTSTAMP:" ENVIRON["STAMP"])
+      put("DTSTART:" at(D, S)); put("DTEND:" at(D, F)); put("SUMMARY:" esc(W)); put("DESCRIPTION:lockin " K); put("END:VEVENT")
     }
     END { put("END:VCALENDAR"); if (!u) { print "No blocks to export." > "/dev/stderr"; exit 1 } }' "$TMP/table"
 }

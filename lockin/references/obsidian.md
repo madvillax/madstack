@@ -17,10 +17,10 @@ If the official Obsidian plugin (`obsidianmd/obsidian-skills`) is available, use
 | `Categories/` | Overviews made with Bases | You |
 | `Templates/` | Templates | You, rarely |
 | `Attachments/` | Images, audio, PDFs | Both |
-| `Life OS/` | Profile, log, mistakes, AI drafts | You |
+| `Lockin/` | Profile, log, mistakes, AI drafts | You |
 | `Money/` | Budget and monthly expenses, only if `money: on` | You |
 
-`Life OS/` and `Money/` are this skill's additions. They keep AI text and spending apart from the user's own notes. The rest follows kepano's layout. If the user already has a vault, **fit into it**: map these places to what they have, write the mapping in the profile, and don't reorganise anything unless they ask.
+`Lockin/` and `Money/` are this skill's additions. They keep AI text and spending apart from the user's own notes. The rest follows kepano's layout. If the user already has a vault, **fit into it**: map these places to what they have, write the mapping in the profile, and don't reorganise anything unless they ask.
 
 ## House style (defaults, change them in the profile)
 
@@ -71,7 +71,7 @@ The scale comes from `rating_max`. On the default 5-point scale:
 
 Whole numbers only. Most things should land on 3; a 5 should be rare, or it stops meaning anything. Ask the user for the number. Don't guess one from their tone.
 
-On another scale, write a line of meaning for each step with the user and keep it in the profile. If they start from kepano's 7-point vault, preview the conversion with `life_os.sh rescale VAULT --from 7 --to 5`. It maps 7→5, 6→4, 5→4, 4→3, 3→2, 2→2, 1→1. Run it only once, on a backed-up vault, because a converted number looks the same as an unconverted one.
+On another scale, write a line of meaning for each step with the user and keep it in the profile. If they start from kepano's 7-point vault, preview the conversion with `lockin.sh rescale VAULT --from 7 --to 5`. It maps 7→5, 6→4, 5→4, 4→3, 3→2, 2→2, 1→1. Run it only once, on a backed-up vault, because a converted number looks the same as an unconverted one.
 
 ## Templates
 
@@ -85,7 +85,7 @@ They are in `assets/vault/Templates/`: Concept, Course, Exam, Project, Goal, Dec
 
 Monthly, or on request. Report first, change after a yes.
 
-- Run `life_os.sh check VAULT`.
+- Run `lockin.sh check VAULT`.
 - Look for concept notes with no links and suggest two links each.
 - Look for two notes about the same thing and suggest which to keep.
 - Look for unresolved links used three or more times: those are notes waiting to be written.

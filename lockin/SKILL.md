@@ -1,9 +1,9 @@
 ---
-name: life-os
-description: Personal life management and learning system for any AI assistant, kept in Obsidian or Notion and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "life OS". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use life-os-team as well.
+name: lockin
+description: Personal life management and learning system for any AI assistant, kept in Obsidian or Notion and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "lock in". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use lockin-squad as well.
 ---
 
-# Life OS
+# Lockin
 
 A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own app, so any AI can pick up where another stopped.
 
@@ -11,7 +11,7 @@ The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": http
 
 ## Start of every session
 
-1. Find the profile: the note `Life OS/Profile.md` in Obsidian, or the page "Profile" under "Life OS" in Notion. If you can't reach it, use your own memory.
+1. Find the profile: the note `Lockin/Profile.md` in Obsidian, or the page "Profile" under "Lockin" in Notion. If you can't reach it, use your own memory.
 2. **No profile anywhere:** this is day 1. Read `references/onboarding.md` and run the interview before anything else. If the user arrives with something urgent, help with that first, using defaults, then offer the interview.
 3. **Profile found:** follow it. It overrides every default in this skill. If it disagrees with your memory, the profile wins; correct your memory.
 4. Check today's date and time in the user's timezone before planning anything. Never guess it.
@@ -82,25 +82,25 @@ Lead with the next action, then a short reason. Keep a daily plan under about 12
 
 ## Helper script
 
-`scripts/life_os.sh` needs only a normal shell and awk: macOS, Linux, or Windows with WSL or Git Bash. Use it when you have a shell, because dates, clashes and sums are easy to get wrong by hand.
+`scripts/lockin.sh` needs only a normal shell and awk: macOS, Linux, or Windows with WSL or Git Bash. Use it when you have a shell, because dates, clashes and sums are easy to get wrong by hand.
 
 ```bash
-sh scripts/life_os.sh init   VAULT [--money]              # starter files, never overwrites
-sh scripts/life_os.sh due    VAULT                        # concepts to recall today
-sh scripts/life_os.sh grade  VAULT "Note name" good       # forgot | hard | good | easy
-sh scripts/life_os.sh check  VAULT                        # bad ratings, dates, missing next actions
-sh scripts/life_os.sh rescale VAULT --from 7 --to 5       # preview; add --apply to write
-sh scripts/life_os.sh spend  VAULT 250 food "lunch"       # log an expense; --in for income
-sh scripts/life_os.sh budget VAULT                        # month so far against limits
+sh scripts/lockin.sh init   VAULT [--money]              # starter files, never overwrites
+sh scripts/lockin.sh due    VAULT                        # concepts to recall today
+sh scripts/lockin.sh grade  VAULT "Note name" good       # forgot | hard | good | easy
+sh scripts/lockin.sh check  VAULT                        # bad ratings, dates, missing next actions
+sh scripts/lockin.sh rescale VAULT --from 7 --to 5       # preview; add --apply to write
+sh scripts/lockin.sh spend  VAULT 250 food "lunch"       # log an expense; --in for income
+sh scripts/lockin.sh budget VAULT                        # month so far against limits
 ```
 
 These work with any notes app, because they don't open the notes:
 
 ```bash
-sh scripts/life_os.sh next 8 good --exam 2027-01-12       # next recall date
-sh scripts/life_os.sh exam 2027-01-12 --hours 4 --topic "Graphs:6:20" --topic "Trees:3:10"
-sh scripts/life_os.sh week FILE --wake 07:00 --sleep 00:30   # clashes and overload; FILE or -
-sh scripts/life_os.sh ics  FILE > week.ics                # calendar file for any calendar app
+sh scripts/lockin.sh next 8 good --exam 2027-01-12       # next recall date
+sh scripts/lockin.sh exam 2027-01-12 --hours 4 --topic "Graphs:6:20" --topic "Trees:3:10"
+sh scripts/lockin.sh week FILE --wake 07:00 --sleep 00:30   # clashes and overload; FILE or -
+sh scripts/lockin.sh ics  FILE > week.ics                # calendar file for any calendar app
 ```
 
 Pass `--today YYYY-MM-DD` with the user's local date if the machine is in another timezone. With no shell, follow the same rules by hand.

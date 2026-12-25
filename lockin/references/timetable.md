@@ -21,7 +21,7 @@ One row per block, in the Timetable section of the week note. In Notion, one row
 ## Build it
 
 1. **Anchors.** Sleep, `fixed`, and events already in the calendar. Meals, travel and breaks too, if the user wants them shown. Add travel time around anything in another place.
-2. **Demand.** Collect tasks with their deadline, exam plan days (`life_os.sh exam`), next actions of active projects, goal work, due recall and habits. Estimate minutes for each. If you don't know, ask about the two biggest and guess the rest, marked "?". People guess low, so add about a third to anything new to them.
+2. **Demand.** Collect tasks with their deadline, exam plan days (`lockin.sh exam`), next actions of active projects, goal work, due recall and habits. Estimate minutes for each. If you don't know, ask about the two biggest and guess the rest, marked "?". People guess low, so add about a third to anything new to them.
 3. **Room.** Free hours are waking hours minus anchors. Fill about 60%. The rest will be used, just not as planned.
 4. **Place, in this order:**
    1. Work with a hard deadline, planned to finish a day early.
@@ -30,7 +30,7 @@ One row per block, in the Timetable section of the week note. In Notion, one row
    4. Recall, short and daily.
    5. Everything else.
 5. **Where:** `deep` goes in `energy_peak`, in blocks of `focus_minutes` with breaks, and no more than two or three deep blocks in a row. `light` goes in the tired hours. Keep one evening or half-day empty.
-6. **Check** with `life_os.sh week FILE --wake .. --sleep ..`. It finds clashes, blocks in sleep time, impossible times and overfull days. Fix everything it reports. Without a shell, check each day in time order.
+6. **Check** with `lockin.sh week FILE --wake .. --sleep ..`. It finds clashes, blocks in sleep time, impossible times and overfull days. Fix everything it reports. Without a shell, check each day in time order.
 7. **If it doesn't fit,** say by how much and offer cuts: drop, shrink, ask for more time, or move to next week. The user picks. Sleep and rest are not spare time.
 8. **Show it** by day, short enough to read on a phone, with what was left out. After a yes, save it and copy the blocks to the calendar (`tools.md`).
 
@@ -57,7 +57,7 @@ New:    Mock exam  Wed 16:00-18:00
 Out:    Repo refactor (next week)
 ```
 
-6. Mark the old rows `moved` or `dropped`, add the new ones, write one line under "Changes to the timetable" with the reason, and update the calendar: change or delete only `life-os` blocks.
+6. Mark the old rows `moved` or `dropped`, add the new ones, write one line under "Changes to the timetable" with the reason, and update the calendar: change or delete only `lockin` blocks.
 
 A missed block isn't stacked on tomorrow. Ask whether it still matters, then place it again or drop it. If the user is ill or having a hard day, clear everything that can wait and keep only what has a real deadline.
 

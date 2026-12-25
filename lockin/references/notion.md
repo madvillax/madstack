@@ -4,9 +4,9 @@ Use this when `notes_home: notion`. The routines are the same as in Obsidian; on
 
 ## Layout
 
-One page called **Life OS**, with everything inside it. Create databases when they are first needed. Five empty databases on day 1 help nobody.
+One page called **Lockin**, with everything inside it. Create databases when they are first needed. Five empty databases on day 1 help nobody.
 
-| Inside "Life OS" | Kind | Create it |
+| Inside "Lockin" | Kind | Create it |
 |---|---|---|
 | Profile, Mistakes, Log | Pages | day 1 |
 | Tasks, Weeks, Timetable | Databases | day 1 |
@@ -47,11 +47,11 @@ Use the headings from the matching template in `assets/vault/Templates/` for the
 
 ## Working in Notion
 
-1. **Find before you create.** Search for the Life OS page and the database first. Two "Tasks" databases is the most common mess.
+1. **Find before you create.** Search for the Lockin page and the database first. Two "Tasks" databases is the most common mess.
 2. **Fetch the database** to read its real property names before writing.
 3. **Reading rows:** query the database if the tool and plan allow it. If not, open a saved view, or search inside the database. Say so if you may have seen only part of it.
-4. **Recall dates:** the script can't open Notion. Run `life_os.sh next INTERVAL GRADE --exam DATE`, then write the two values it prints. Without a shell, use the table in `learning.md`.
-5. **Timetable check:** write the week as table rows (format in `timetable.md`), pipe them to `life_os.sh week -`, fix what it reports, then create the rows in Notion.
+4. **Recall dates:** the script can't open Notion. Run `lockin.sh next INTERVAL GRADE --exam DATE`, then write the two values it prints. Without a shell, use the table in `learning.md`.
+5. **Timetable check:** write the week as table rows (format in `timetable.md`), pipe them to `lockin.sh week -`, fix what it reports, then create the rows in Notion.
 6. **Budget:** add the numbers from Expenses for the month. Use a tool to add them up, not mental arithmetic.
 7. **Links:** use relations between databases, and @-mentions inside text. They do the job of `[[links]]`.
 8. **Authorship:** put your text in a callout titled "AI draft". The user removes the callout when the words are theirs.
@@ -63,5 +63,5 @@ Add a row to Notes with the user's words unchanged, and reply with one line. A t
 
 ## Privacy and backup
 
-- The connector can reach what the user can reach in that workspace. In a shared or work workspace, check who can see the Life OS page before writing anything personal.
+- The connector can reach what the user can reach in that workspace. In a shared or work workspace, check who can see the Lockin page before writing anything personal.
 - Kepano's reason for plain files is that they outlive any app. Suggest a Notion export twice a year, at the monthly review.

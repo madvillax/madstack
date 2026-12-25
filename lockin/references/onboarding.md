@@ -10,7 +10,7 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 - Offer only what you can really do here. Check your connected apps first, then say what each choice needs.
 - Don't argue with an answer. You may add one useful fact, once, and then follow their choice.
 - Don't infer personal things from hints. Ask, or leave it empty.
-- After the last round, show the profile, ask what is wrong, and save it. Then test each app with one harmless item, such as a note called "Life OS test", and do one useful thing straight away.
+- After the last round, show the profile, ask what is wrong, and save it. Then test each app with one harmless item, such as a note called "Lockin test", and do one useful thing straight away.
 
 ## Round 1: your apps
 
@@ -24,7 +24,7 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 
 If they can't decide on notes, help in two lines. **Obsidian:** files on your own computer, works offline and lasts, but cloud AIs need extra setup to reach it. **Notion:** easy for cloud AIs and phones to reach, but it needs internet and lives in Notion's format. If they already use one, stay there.
 
-If they chose a calendar, ask them to create one called "Life OS" (or another name, saved in `calendar_name`) for your blocks. Then read `references/tools.md` for how to connect each choice.
+If they chose a calendar, ask them to create one called "Lockin" (or another name, saved in `calendar_name`) for your blocks. Then read `references/tools.md` for how to connect each choice.
 
 ## Round 2: your day
 
@@ -107,7 +107,7 @@ These describe how memory and planning work, so they stay on unless the user tur
 
 ## Save it
 
-1. Write the profile from `assets/vault/Life OS/Profile.md`. In Notion, make a page called "Profile" with the same settings as a two-column table. This is the source of truth.
+1. Write the profile from `assets/vault/Lockin/Profile.md`. In Notion, make a page called "Profile" with the same settings as a two-column table. This is the source of truth.
 2. Save a short copy in your own memory: name, timezone, sleep range, `notes_home`, `tasks_home`, `calendar`, rating scale, `ai_writing`, `nudges`, `quiet_hours`, and where the full profile is.
 3. Keep health, money, religion and other private details out of your own memory unless the user asks for them there. In the profile, write only the practical effect, such as "no tasks 13:00-14:00 on Friday".
 4. If you can't save to memory, say so, and offer the profile text to paste into the app's custom instructions.

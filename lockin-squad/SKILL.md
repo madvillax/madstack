@@ -1,17 +1,17 @@
 ---
-name: life-os-team
-description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one set of notes in Obsidian or Notion. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, or when agents repeat each other, lose context or send too many messages. Pairs with the life-os skill, which holds the study, planning and review methods.
+name: lockin-squad
+description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one set of notes in Obsidian or Notion. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, or when agents repeat each other, lose context or send too many messages. Pairs with the lockin skill, which holds the study, planning and review methods.
 ---
 
-# Life OS Team
+# Lockin Squad
 
 One assistant is enough for most people. Several help when work must continue while the user is away, or when one long chat mixes studying, projects and notes until nothing is easy to find. This skill decides who does what and gives the text to paste.
 
-The methods (how to quiz, plan, build a timetable, handle meetings and money, and review) live in the `life-os` skill. Install both. If an agent can't load skills, the pasted instructions below still carry the essentials.
+The methods (how to quiz, plan, build a timetable, handle meetings and money, and review) live in the `lockin` skill. Install both. If an agent can't load skills, the pasted instructions below still carry the essentials.
 
 ## Three rules that keep a team working
 
-1. **The notes are the shared memory.** Channels on one platform may share memory, separate bots often don't, and two companies' AIs never do. So settings live in the profile (`Life OS/Profile.md` in Obsidian, or the Profile page in Notion), and every agent reads it first.
+1. **The notes are the shared memory.** Channels on one platform may share memory, separate bots often don't, and two companies' AIs never do. So settings live in the profile (`Lockin/Profile.md` in Obsidian, or the Profile page in Notion), and every agent reads it first.
 2. **One owner for each note, database, task list and calendar.** Others may read it, but only the owner edits it. Two agents editing one note is how text gets lost, and two agents writing to one calendar is how doubles appear.
 3. **One voice to the user.** Only the Lead sends notifications. The rest work in their own channel and hand over anything urgent. Otherwise five helpful agents become fifteen interruptions a day.
 
@@ -19,7 +19,7 @@ The methods (how to quiz, plan, build a timetable, handle meetings and money, an
 
 Do these in order. Confirm before creating bots, channels or schedules.
 
-1. **Profile.** If it is missing, run the day 1 interview from `life-os` once, with the Lead only. It asks which apps the user wants: Obsidian or Notion for notes, where tasks should show, and which calendar. No other agent asks those questions again.
+1. **Profile.** If it is missing, run the day 1 interview from `lockin` once, with the Lead only. It asks which apps the user wants: Obsidian or Notion for notes, where tasks should show, and which calendar. No other agent asks those questions again.
 2. **Access.** Read `references/shared-notes.md` and prove it works: write a test line, then have the user see it on their own device. Do the same with one test task and one test calendar block.
 3. **Platform.** Read the matching file and follow it:
    - Claude Duet: `references/claude-duet.md` (channels that share one memory)
@@ -29,13 +29,13 @@ Do these in order. Confirm before creating bots, channels or schedules.
 4. **Start with two:** Lead and Study, or Lead and Projects. Add the next role after the first two have been useful for two weeks. A role with nothing recurring to do is not worth having.
 5. **Fill in the brackets** in the pasted instructions from the profile. Never paste text with an empty bracket.
 6. **Schedules.** Create them, state the timezone, run each once by hand.
-7. **Board.** Write who owns what in `Life OS/Board.md` (template at the end).
+7. **Board.** Write who owns what in `Lockin/Board.md` (template at the end).
 
 ## The roles
 
 | Role | Job | Owns (only it writes these) | Regular output |
 |---|---|---|---|
-| **Lead** | Day, week and timetable, capture, sorting requests, decisions, expenses, all notifications | Week notes and timetable, the task list, the Life OS calendar, new captures, Decision notes, `Money/`, Profile, Board | Morning start, day close, new timetable each week |
+| **Lead** | Day, week and timetable, capture, sorting requests, decisions, expenses, all notifications | Week notes and timetable, the task list, the Lockin calendar, new captures, Decision notes, `Money/`, Profile, Board | Morning start, day close, new timetable each week |
 | **Study** | Lecture and reading notes, teaching, recall, exam plans, explain-back | Course, Exam and Concept notes, Mistakes | Quiz on what is due |
 | **Projects** | Goals, projects, next actions, stuck work, meeting notes and follow-ups | Project, Goal and Meeting notes | One status line in each project note before the weekly review |
 | **Library** | Clippings, references, ratings, links, tidy-up | `References/`, `Clippings/`, `Categories/`, `Templates/` | Monthly notes report |
@@ -68,7 +68,7 @@ How the twelve goals are shared:
 
 ## Handing work over
 
-Append one line to `Life OS/Handoffs.md` (create it if missing). In Notion, use a Handoffs database with Date, From, To, Request, By, Link and Done. Everyone may append; nobody edits another agent's line, except to tick it when done.
+Append one line to `Lockin/Handoffs.md` (create it if missing). In Notion, use a Handoffs database with Date, From, To, Request, By, Link and Done. Everyone may append; nobody edits another agent's line, except to tick it when done.
 
 ```
 - [ ] 2026-12-25 14:10 | Study -> Lead | Graph exam needs 6 h more than planned | by 2026-12-27 | [[Graphs Exam]]

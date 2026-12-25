@@ -5,7 +5,7 @@ language:
 notes_home:
 tasks_home:
 calendar:
-calendar_name: Life OS
+calendar_name: Lockin
 calendar_write: ask
 reminders:
 meeting_source: paste

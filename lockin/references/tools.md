@@ -19,8 +19,8 @@ notes app (home)  ->  task app (if chosen)  ->  calendar (time blocks)
 |---|---|---|
 | In the notes | Nothing | Obsidian: checkboxes in the week note. Notion: the Tasks database |
 | Google Tasks | A connector that includes Tasks | A Google Calendar connector alone often can't write tasks. Check first |
-| Apple Reminders | The Claude app on iPhone or iPad, or a Mac tool that reaches Reminders | Claude adds items to lists that exist, so the user makes a "Life OS" list first |
-| Todoist, TickTick, Microsoft To Do | That app's connector | One project or list called "Life OS" |
+| Apple Reminders | The Claude app on iPhone or iPad, or a Mac tool that reaches Reminders | Claude adds items to lists that exist, so the user makes a "Lockin" list first |
+| Todoist, TickTick, Microsoft To Do | That app's connector | One project or list called "Lockin" |
 | Calendar only | A calendar | Works for few tasks; undated tasks have no place, so keep them in the notes |
 
 Task format everywhere: a verb first, one owner, a date only if it is real. "Email Priya the draft, by 2026-12-29".
@@ -35,11 +35,11 @@ Task format everywhere: a verb first, one owner, a date only if it is real. "Ema
 | Notion Calendar | It shows a connected Google calendar, and Notion databases that have a date | Timetable database in Notion |
 | None | | Show the timetable in the notes and in chat |
 
-**Use a separate calendar.** Ask the user to create one called "Life OS" (the name goes in `calendar_name`), because many connectors can't create calendars. Then every block you made is easy to see, hide or clear, and the user's own events are safe. If there is no separate calendar, start each event's description with `life-os` and only ever change events that have it.
+**Use a separate calendar.** Ask the user to create one called "Lockin" (the name goes in `calendar_name`), because many connectors can't create calendars. Then every block you made is easy to see, hide or clear, and the user's own events are safe. If there is no separate calendar, start each event's description with `lockin` and only ever change events that have it.
 
-**The `.ics` route:** run `life_os.sh ics`, send the file, and the user opens it and picks the Life OS calendar. Times are local times with no timezone, so they show as written. An imported file doesn't update itself: when the timetable changes, clear the Life OS calendar and import again. For someone whose week changes often, a connector is better.
+**The `.ics` route:** run `lockin.sh ics`, send the file, and the user opens it and picks the Lockin calendar. Times are local times with no timezone, so they show as written. An imported file doesn't update itself: when the timetable changes, clear the Lockin calendar and import again. For someone whose week changes often, a connector is better.
 
-**Writing blocks:** with `calendar_write: ask`, show the list once and add all of them after one yes. With `auto`, add your own blocks and report the count. Give blocks no guests. Check for existing `life-os` events first, so a second run doesn't create doubles.
+**Writing blocks:** with `calendar_write: ask`, show the list once and add all of them after one yes. With `auto`, add your own blocks and report the count. Give blocks no guests. Check for existing `lockin` events first, so a second run doesn't create doubles.
 
 ## Reaching the notes
 
@@ -87,11 +87,11 @@ Work out the times from the profile and confirm them before creating anything:
 
 | Task | When | Prompt |
 |---|---|---|
-| Morning start | `wake` + 30 min | "Use life-os. Start my day." |
-| Recall | in or just before `energy_peak` | "Use life-os. Quiz me on what is due, 10 minutes." |
-| Close the day | `sleep_by` - 90 min | "Use life-os. Close my day." |
-| Weekly review and new timetable | the evening before `week_start` | "Use life-os. Weekly review, then build next week's timetable." |
-| Monthly review and budget | first weekend of the month | "Use life-os. Monthly review." |
+| Morning start | `wake` + 30 min | "Use lockin. Start my day." |
+| Recall | in or just before `energy_peak` | "Use lockin. Quiz me on what is due, 10 minutes." |
+| Close the day | `sleep_by` - 90 min | "Use lockin. Close my day." |
+| Weekly review and new timetable | the evening before `week_start` | "Use lockin. Weekly review, then build next week's timetable." |
+| Monthly review and budget | first weekend of the month | "Use lockin. Monthly review." |
 
 Start with two: the morning start and the weekly review. Add another when those have been useful for two weeks. Always state the timezone, run each task once by hand, and check the next run time the app shows. Background runs usually count against the user's plan limits.
 

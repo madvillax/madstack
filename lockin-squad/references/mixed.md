@@ -6,7 +6,7 @@ Do this only if the user already pays for more than one, or one of them does som
 
 1. **One Lead on one platform.** Turn off proactive briefs and check-ins on the others, or the user gets three morning messages.
 2. **Split by role, never by day.** A role lives on one platform, so its files have one owner.
-3. **No direct talk between platforms.** They communicate through Life OS Handoffs only.
+3. **No direct talk between platforms.** They communicate through Lockin Handoffs only.
 4. **One notes home and one way in** for everyone, tested from each platform. Notion is usually simpler here, because each platform connects to it directly and nothing needs syncing.
 5. **At least 15 minutes** between scheduled jobs on different platforms, so changes have time to sync.
 6. **Put the platform on the Board** next to each role, so any agent can see who is who.
