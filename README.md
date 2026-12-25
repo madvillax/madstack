@@ -1,2 +1,2 @@
-# Skills
-Directory for skills and Instructions that I used most with my agents 
+# Skills & Plugins
+Directory for skills, plugins that I've created to get the most out of my agents.
