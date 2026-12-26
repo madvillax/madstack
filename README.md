@@ -7,7 +7,7 @@ Skills I've built to get the most out of my AI agents. Each one is a folder of p
 | Skill | What it does |
 |---|---|
 | [**lockin**](lockin/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in your own Obsidian vault. |
-| [**lockin-squad**](lockin-squad/SKILL.md) | Splits lockin across several agents, so each one has a clear job and they don't talk over each other. |
+| [**lockin-squad**](lockin-squad/SKILL.md) | Splits lockin across six agents that share one vault, so each has a clear job and they don't talk over each other. |
 
 ## Install
 
@@ -68,15 +68,18 @@ sh lockin/scripts/lockin.sh                 # every command
 
 ## lockin-squad
 
-One agent is enough for most people. Use this when you want several running at once. Start with two, and add more only when they earn it.
+Six agents that work together through your vault. Start with Main, Scheduler and Librarian, then add the rest.
 
 | Role | Job |
 |---|---|
-| **Lead** | Your day, week, tasks and calendar. The only one that notifies you |
-| **Study** | Notes, quizzes and exam plans |
-| **Projects** | Goals, next actions and meeting follow-ups |
-| **Review** | Weekly, monthly and yearly reviews, and the reset day |
-| **Library** | Clippings, references and tidying up |
+| **Main** | Manages the others, and runs your goals, decisions and reviews. The one that messages you |
+| **Scheduler** | Deadlines, tasks, timetable, calendar and meetings |
+| **Librarian** | Keeps your Obsidian vault filed, linked and easy to search |
+| **Orchestrator** | Does the work: research, code, drafts, emails and daily jobs |
+| **Social** | People, events, social media and your budget |
+| **Tester** | Teaches you, quizzes you, and runs weekly and monthly tests |
+
+They pass work to each other through one shared list. Nothing gets sent, posted, paid for, deleted or merged without your yes.
 
 It comes with ready-to-paste instructions for [Claude Duet](lockin-squad/references/claude-duet.md), [Grok Bot](lockin-squad/references/grok-bot.md), [ChatGPT dots](lockin-squad/references/chatgpt-dots.md), or [a mix of them](lockin-squad/references/mixed.md). Install `lockin` too, because it holds the methods.
 
