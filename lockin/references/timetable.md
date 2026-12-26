@@ -4,7 +4,7 @@ A timetable is rebuilt every week from what is true that week: fixed hours, dead
 
 ## Format
 
-One row per block, in the Timetable section of the week note. In Notion, one row each in the Timetable database.
+One row per block, in the Timetable section of the week note.
 
 ```
 | Date | Start | End | What | Kind | Status |

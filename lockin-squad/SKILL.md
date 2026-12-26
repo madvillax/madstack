@@ -1,6 +1,6 @@
 ---
 name: lockin-squad
-description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one set of notes in Obsidian or Notion. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, wants to run a reset day across agents, or when agents repeat each other, lose context or send too many messages. Pairs with the lockin skill, which holds the study, planning and review methods.
+description: Splits a personal life management system across several always-on AI agents - Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one Obsidian vault. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, quizzes, timetables and reviews across agents, asks which agent handles meetings, tasks, calendar or budget, wants to run a reset day across agents, or when agents repeat each other, lose context or send too many messages. Pairs with the lockin skill, which holds the study, planning and review methods.
 ---
 
 # Lockin Squad
@@ -11,16 +11,16 @@ The methods (how to quiz, plan, build a timetable, handle meetings and money, an
 
 ## Three rules that keep a team working
 
-1. **The notes are the shared memory.** Channels on one platform may share memory, separate bots often don't, and two companies' AIs never do. So settings live in the profile (`Lockin/Profile.md` in Obsidian, or the Profile page in Notion), and every agent reads it first.
-2. **One owner for each note, database, task list and calendar.** Others may read it, but only the owner edits it. Two agents editing one note is how text gets lost, and two agents writing to one calendar is how doubles appear.
+1. **The notes are the shared memory.** Channels on one platform may share memory, separate bots often don't, and two companies' AIs never do. So settings live in the profile (`Lockin/Profile.md` in the Obsidian vault), and every agent reads it first.
+2. **One owner for each note, task list and calendar.** Others may read it, but only the owner edits it. Two agents editing one note is how text gets lost, and two agents writing to one calendar is how doubles appear.
 3. **One voice to the user.** Only the Lead sends notifications. The rest work in their own channel and hand over anything urgent. Otherwise five helpful agents become fifteen interruptions a day.
 
 ## Set up
 
 Do these in order. Confirm before creating bots, channels or schedules.
 
-1. **Profile.** If it is missing, run the day 1 interview from `lockin` once, with the Lead only. It asks which apps the user wants: Obsidian or Notion for notes, where tasks should show, and which calendar. No other agent asks those questions again.
-2. **Access.** Read `references/shared-notes.md` and prove it works: write a test line, then have the user see it on their own device. Do the same with one test task and one test calendar block.
+1. **Profile.** If it is missing, run the day 1 interview from `lockin` once, with the Lead only. It asks which Obsidian vault to use, where tasks should show, and which calendar. No other agent asks those questions again.
+2. **Obsidian skills and access.** Install the official Obsidian skills on every platform in the team (list in `references/tools.md` of the `lockin` skill). Then read `references/shared-notes.md`, set up access to the vault and prove it works: write a test line, then have the user see it on their own device. Do the same with one test task and one test calendar block.
 3. **Platform.** Read the matching file and follow it:
    - Claude Duet: `references/claude-duet.md` (channels that share one memory)
    - Grok Bot: `references/grok-bot.md` (separate bots that share one computer)
@@ -76,7 +76,7 @@ How the thirteen goals are shared:
 
 ## Handing work over
 
-Append one line to `Lockin/Handoffs.md` (create it if missing). In Notion, use a Handoffs database with Date, From, To, Request, By, Link and Done. Everyone may append; nobody edits another agent's line, except to tick it when done.
+Append one line to `Lockin/Handoffs.md` (create it if missing). Everyone may append; nobody edits another agent's line, except to tick it when done.
 
 ```
 - [ ] 2026-12-25 14:10 | Study -> Lead | Graph exam needs 6 h more than planned | by 2026-12-27 | [[Graphs Exam]]
@@ -113,10 +113,10 @@ Anything sent to another person, payments, deletions, bulk edits, changes to the
 | Lead | | Week notes, timetable, tasks, calendar, captures, decisions, money, Profile, Board | | |
 
 ## Rules
-- Notes: (Obsidian or Notion). Tasks: (app). Calendar: (app, calendar name).
+- Vault: (name). Tasks: (app). Calendar: (app, calendar name).
 - Only the owner edits a note. Everyone may append to Handoffs.
 - Only the Lead writes tasks and calendar blocks.
 - Only the Lead sends notifications.
 - Access: (method, and who syncs)
-- Private, do not read: Money (except Lead and Review), (other folders or pages)
+- Private, do not read: Money (except Lead and Review), (other folders)
 ```

@@ -59,7 +59,7 @@ One line is enough for an answer, and no answer is fine too. Don't chase.
 
 ## The Direction page
 
-Save evening answers 3 to 7 on one page, in the user's words: `Lockin/Direction.md` in Obsidian (from `assets/vault/Lockin/Direction.md`), or a page called "Direction" under Lockin in Notion. Edit it only with the user.
+Save evening answers 3 to 7 on one page, in the user's words: `Lockin/Direction.md` (from `assets/vault/Lockin/Direction.md`). Edit it only with the user.
 
 | Part | Holds | Lives as |
 |---|---|---|

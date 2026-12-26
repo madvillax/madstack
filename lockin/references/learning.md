@@ -24,7 +24,7 @@ Keep the raw notes and the learned idea apart, because copying is not learning.
 2. **Within a day (10 minutes):** the user closes the notes and says or writes the main points from memory. Then compare with the source and name what is missing.
 3. **Split:** one concept note per idea worth keeping, usually two to five from a lecture. Each has the idea in their words, two or three questions, one example, the course and links.
 4. **Clear the `?` marks:** explain, find a source, or turn it into a question for the teacher.
-5. **File the raw notes** as `YYYY-MM-DD Course lecture.md` (in Notion, a row in Notes linked to the course). Don't quiz from them.
+5. **File the raw notes** as `YYYY-MM-DD Course lecture.md`. Don't quiz from them.
 
 If the user asks for a finished summary of a source, write it, mark it as an AI draft, and add three questions that test it. Point out where the source seems wrong or unclear.
 
@@ -43,7 +43,7 @@ Round to whole days; the maximum is 180. If the course has an exam coming, nothi
 
 These multipliers are a simple starting point, not a law. If more than about one in five answers is "forgot", shorten the intervals or split the notes; if almost all are "easy", lengthen them.
 
-Properties on a concept note: `reviewed`, `interval`, `due`, `recall`. The script's `grade` command sets all four in Obsidian. For Notion, use `next` and write the values yourself.
+Properties on a concept note: `reviewed`, `interval`, `due`, `recall`. The script's `grade` command sets all four. If you can't run it on the vault, use `next` and write the values yourself.
 
 Limits: at most 15 minutes of recall a day unless the user wants more. After a break, don't show a backlog of 80. Take the 10 that matter most for the nearest exam or goal and spread the rest over the coming days.
 
@@ -90,7 +90,7 @@ Correct content first, then structure, then language. Correcting everything at o
 
 ## Mistake log
 
-`Lockin/Mistakes.md` (or the Mistakes page in Notion), one line each:
+`Lockin/Mistakes.md`, one line each:
 
 `- 2026-12-25 [[Graphs]] | off-by-one in BFS levels | cause: guessed the loop condition | fix: trace a 3-node case`
 

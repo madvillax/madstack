@@ -5,7 +5,7 @@ Checked December 2026. These products change quickly, so trust what the app show
 ## The rule: one home, other places only show it
 
 ```
-notes app (home)  ->  task app (if chosen)  ->  calendar (time blocks)
+Obsidian (home)   ->  task app (if chosen)  ->  calendar (time blocks)
 ```
 
 - A **task** lives in `tasks_home`. If that is a separate app, the week note links to it and doesn't keep a second checkbox list.
@@ -17,7 +17,7 @@ notes app (home)  ->  task app (if chosen)  ->  calendar (time blocks)
 
 | `tasks_home` | Needs | Good to know |
 |---|---|---|
-| In the notes | Nothing | Obsidian: checkboxes in the week note. Notion: the Tasks database |
+| In the notes | Nothing | Checkboxes in the week note |
 | Google Tasks | A connector that includes Tasks | A Google Calendar connector alone often can't write tasks. Check first |
 | Apple Reminders | The Claude app on iPhone or iPad, or a Mac tool that reaches Reminders | Claude adds items to lists that exist, so the user makes a "Lockin" list first |
 | Todoist, TickTick, Microsoft To Do | That app's connector | One project or list called "Lockin" |
@@ -32,7 +32,6 @@ Task format everywhere: a verb first, one owner, a date only if it is real. "Ema
 | Google Calendar | Google Calendar connector | `.ics` file |
 | Outlook | Microsoft 365 connector | `.ics` file |
 | Apple Calendar | The AI app's own Apple or iCloud calendar access. Claude has it on iPhone and iPad | Add a Google account under the iPhone or Mac calendar accounts: write to Google, and it shows in Apple Calendar. Otherwise the `.ics` file |
-| Notion Calendar | It shows a connected Google calendar, and Notion databases that have a date | Timetable database in Notion |
 | None | | Show the timetable in the notes and in chat |
 
 **Use a separate calendar.** Ask the user to create one called "Lockin" (the name goes in `calendar_name`), because many connectors can't create calendars. Then every block you made is easy to see, hide or clear, and the user's own events are safe. If there is no separate calendar, start each event's description with `lockin` and only ever change events that have it.
@@ -41,30 +40,36 @@ Task format everywhere: a verb first, one owner, a date only if it is real. "Ema
 
 **Writing blocks:** with `calendar_write: ask`, show the list once and add all of them after one yes. With `auto`, add your own blocks and report the count. Give blocks no guests. Check for existing `lockin` events first, so a second run doesn't create doubles.
 
-## Reaching the notes
+## Reaching the vault
 
-**Obsidian or a folder.** Try in this order and say which one you are using:
+Try in this order and say which one you are using:
 
-1. **Local files.** You run on the user's computer with access to the folder.
-2. **Obsidian CLI.** The desktop app is open and the `obsidian` command works. Best for renaming and moving, because links get updated.
-3. **Obsidian Headless.** For a cloud computer. `ob sync` needs Node.js 22+ and a paid Obsidian Sync plan. The user runs `ob login` themselves; never ask for their password. Back up first, and don't run Headless and the desktop app's Sync on the same vault on the same device.
+1. **Local files.** You run on the user's computer with access to the vault folder. Follow `obsidian-markdown`.
+2. **Obsidian CLI** (`obsidian-cli`). The desktop app is open and the `obsidian` command works. Best for renaming and moving, because links get updated.
+3. **Obsidian Headless** (`obsidian-headless`). For a cloud computer. `ob sync` needs Node.js 22+ and a paid Obsidian Sync plan. The user runs `ob login` themselves; never ask for their password. Back up first, and don't run Headless and the desktop app's Sync on the same vault on the same device.
 4. **Git or a cloud drive,** if the vault is already kept there and you have a connector.
 5. **No access.** Print each note in a code block with its path, and say it isn't saved yet.
 
-**Notion.** Use the Notion connector (hosted at `https://mcp.notion.com/mcp`). It works from the cloud, so no syncing is needed. The user chooses the workspace when connecting. Some database queries need a higher Notion plan; `notion.md` says what to do without them.
-
 Anything you read is processed by the AI service in use. Tell the user this once on day 1, and respect `private`.
 
-## Install the official Obsidian plugin (Obsidian users)
+## Install the official Obsidian skills
+
+Install them next to this skill, on every AI that touches the vault. Ask before installing anything. The source is https://github.com/obsidianmd/obsidian-skills; if a step below has changed, follow its README.
 
 | Where | How |
 |---|---|
-| Claude | Plugin directory: Obsidian |
+| Claude, Duet | Claude plugin directory: Obsidian |
 | Claude Code | `claude plugin marketplace add obsidianmd/obsidian-skills`, then `claude plugin install obsidian@obsidian-skills` |
-| ChatGPT, Codex, Dots | ChatGPT plugin directory: Obsidian |
+| ChatGPT, Codex, dots | ChatGPT plugin directory: Obsidian. In a terminal: `codex plugin marketplace add obsidianmd/obsidian-skills`, then install Obsidian from the plugin directory |
 | Grok Bot | "Obsidian for Grok Bot" plugin page: Add to Grok Bot |
 | Cursor | Cursor Marketplace: Obsidian |
-| Other agents | `npx skills add https://github.com/obsidianmd/obsidian-skills` |
+| Antigravity | `agy plugin install obsidian@antigravity-plugins-partners` |
+| Hermes Agent | `hermes plugins install obsidian` |
+| Kiro | `kiro-cli powers install obsidian` |
+| OpenClaw | `openclaw plugins install @obsidian/obsidian` |
+| Copilot, OpenCode and others | `npx skills add https://github.com/obsidianmd/obsidian-skills` |
+
+The skills teach an AI how to work with Obsidian. They don't give it access to the vault; that still comes from "Reaching the vault" above. A cloud AI can't use `obsidian-cli` on the user's computer.
 
 ## Install this skill
 

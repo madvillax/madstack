@@ -1,20 +1,10 @@
 # Giving agents the notes, tasks and calendar
 
-## Notion
+## Official Obsidian skills
 
-1. The user connects Notion on each platform and signs in there. Nothing needs syncing.
-2. Each agent finds the **Lockin** page and reads Profile. If it finds two, stop and ask.
-3. Follow `references/notion.md` in the `lockin` skill for databases and properties. Only the role that owns a database adds properties to it.
-4. Keep Money on a page of its own. A connector may reach everything the user can, so instructions alone don't hide it. If the user wants a hard wall, use a workspace the agents aren't connected to.
+Install them on every platform that touches the vault (`references/tools.md` in the `lockin` skill has the list). Then every agent writes the same Markdown, whichever company made it. They teach an agent how to work in a vault; they don't give it access. That is the next step.
 
-## Tasks and calendar
-
-- Connect the task app and the calendar on the Lead's platform only. Other agents may get read access to the calendar, but not write access.
-- The user creates a calendar called "Lockin" (or the name in `calendar_name`).
-- **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let the Lead write to Google Calendar; the blocks then show in Apple Calendar.
-- **Apple Reminders:** the Claude app on iPhone or iPad can add items when the user asks there. Don't count on scheduled cloud runs reaching it. If tasks must appear on their own, pick a task app with a connector.
-
-## Obsidian
+## Reaching the vault
 
 Cloud agents work on their own computer, not the user's. A vault on a laptop is invisible to them until one of these is set up.
 
@@ -30,6 +20,8 @@ If scheduled runs must work while the laptop is closed, local access alone won't
 
 ### Headless Sync
 
+The official `obsidian-headless` skill has every command. For a team, do it in this order:
+
 1. Ask the user to back up the vault.
 2. `npm install -g obsidian-headless` (needs a yes; if the cloud computer blocks the install or the connection, choose another way).
 3. The user opens the agent's computer and runs `ob login` themselves. Never ask for their password in chat. The same goes for the encryption password.
@@ -40,9 +32,17 @@ If scheduled runs must work while the laptop is closed, local access alone won't
 
 In `pull-only` mode, never say a note has been saved to the vault.
 
+## Tasks and calendar
+
+- Connect the task app and the calendar on the Lead's platform only. Other agents may get read access to the calendar, but not write access.
+- The user creates a calendar called "Lockin" (or the name in `calendar_name`).
+- **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let the Lead write to Google Calendar; the blocks then show in Apple Calendar.
+- **Apple Reminders:** the Claude app on iPhone or iPad can add items when the user asks there. Don't count on scheduled cloud runs reaching it. If tasks must appear on their own, pick a task app with a connector.
+
 ## Writing safely
 
-- Obsidian: sync, read, write, sync. Everywhere: read the note right before you edit it.
+- On a synced copy: sync, read, write, sync. Everywhere: read the note right before you edit it.
+- Write notes with `obsidian-markdown`. Rename and move with `obsidian-cli` where the desktop app is open, so links follow.
 - Append where you can. Change only the lines you mean to change.
 - If the file changed since you read it, read again and redo your edit.
 - If you see a conflict copy, stop and show both versions. The user picks.
@@ -50,4 +50,4 @@ In `pull-only` mode, never say a note has been saved to the vault.
 
 ## Privacy
 
-Everything an agent reads is processed by that company's AI. With a mixed team, the same note may go to three companies. Let the user decide per folder or page and write it under `private` in the profile. In Obsidian, also exclude those folders from sync. Never put passwords, ID numbers or bank details in notes that agents read.
+Everything an agent reads is processed by that company's AI. With a mixed team, the same note may go to three companies. Let the user decide per folder and write it under `private` in the profile. Also exclude those folders from sync. Never put passwords, ID numbers or bank details in notes that agents read.

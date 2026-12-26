@@ -8,7 +8,7 @@ usage() {
   cat <<'EOF'
 Usage: sh lockin.sh COMMAND ... [--today YYYY-MM-DD]
 
-Obsidian or any Markdown folder:
+Work on the Obsidian vault (VAULT is its folder):
   init VAULT [--money]                     add the starter files, never overwrites
   due VAULT [--limit N]                    concepts to recall today
   grade VAULT "Note" forgot|hard|good|easy save a recall result and the next date
@@ -17,7 +17,7 @@ Obsidian or any Markdown folder:
   spend VAULT AMOUNT CATEGORY [NOTE] [--in] log an expense, or income with --in
   budget VAULT [--month YYYY-MM]           month so far against the limits
 
-Any notes app, Notion included:
+Work without opening the vault:
   next INTERVAL GRADE [--exam DATE]        next recall date
   exam DATE --hours N --topic Name:hours:marks [--topic ...] [--days N]
   week FILE|- [--wake HH:MM] [--sleep HH:MM] [--load 60]   check a timetable
@@ -325,7 +325,7 @@ cmd_check() {
       if (pf in path) {
         if (v[pf, "rating_max"] ~ /^[0-9]+$/) top = v[pf, "rating_max"] + 0
         else if (v[pf, "rating_max"] != "") bad(pf, "rating_max is not a whole number")
-        k = split("timezone sleep_hours wake notes_home tasks_home calendar", want, " ")
+        k = split("timezone sleep_hours wake vault tasks_home calendar", want, " ")
         for (i = 1; i <= k; i++) if (v[pf, want[i]] == "") bad(pf, want[i] " is empty")
       } else bad(pf, "missing, so run the day 1 interview")
       for (p in path) {

@@ -2,7 +2,7 @@
 name:
 timezone:
 language:
-notes_home:
+vault:
 tasks_home:
 calendar:
 calendar_name: Lockin
