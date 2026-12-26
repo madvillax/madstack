@@ -20,6 +20,7 @@ fixed: []
 rating_max: 5
 daily_note: links
 week_start: Monday
+review:
 todo_style: fresh
 ai_writing: ask
 nudges: 3

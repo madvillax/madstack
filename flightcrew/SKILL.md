@@ -1,13 +1,32 @@
 ---
 name: flightcrew
-description: Splits a personal life management system across six always-on AI agents (Main, Scheduler, Librarian, Orchestrator, Social and Tester) as Claude Duet channels, Grok Bots, ChatGPT dots, or a mix of them sharing one Obsidian vault. Use it when the user asks which bots or channels to create, what each one should do, wants ready-to-paste instructions for each, wants to schedule briefs, timetables, autonomous work, tests and reviews across agents, asks which agent handles meetings, tasks, calendar, research, email, social media or budget, wants to add an agent for a special job, wants to run a reset day across agents, or when agents repeat each other, lose context or send too many messages. Pairs with the autopilot skill, which holds the study, planning and review methods.
+description: Use when setting up or fixing an always-on AI assistant (Claude Duet, Grok Bot or a ChatGPT dot) that runs someone's week from an Obsidian vault. Covers "set up flightcrew", "make my bot proactive", which roles, channels, threads or routines to create, ready-to-paste instructions, scheduling briefs, quizzes, daily jobs and reviews, which role handles meetings, tasks, calendar, research, email, social media or budget, adding a role for a special job, a reset day, and an assistant that repeats itself, loses context or sends too many messages. Works with one assistant or several. Needs the autopilot skill.
 ---
 
 # Flightcrew
 
-One assistant is enough for many people. A crew helps when work must continue while the user is away, or when one long chat mixes everything until nothing is easy to find. This skill decides who does what and gives the text to paste.
+For always-on assistants: Claude Duet, Grok Bot and ChatGPT dots. They run on a schedule and message first, so they need clear jobs, set times and one limit on messages. This skill gives one assistant six roles, says when each one runs, and gives the text to paste.
 
-The methods (how to quiz, plan, build a timetable, handle meetings and money, and review) live in the `autopilot` skill. Install both. If an agent can't load skills, the pasted instructions still carry the essentials.
+The methods (how to quiz, plan, build a timetable, handle meetings and money, and review) live in the `autopilot` skill. Install both. If the assistant can't load skills, the pasted instructions still carry the essentials.
+
+## One assistant, six roles
+
+Most people have one Duet, one bot or one dot. **Set up the one they have. Don't ask them to create more.**
+
+| Platform | Where the roles live |
+|---|---|
+| Claude Duet | Main is the main thread, the others are channels |
+| Grok Bot | One bot plays all six, each with its own routines |
+| ChatGPT dot | One dot plays all six, each in its own thread |
+
+With one assistant, read the rest of this skill like this:
+
+- **"Agent" means a role.** "Tell Scheduler" means do it as Scheduler now, or leave a line in Handoffs if it has to wait.
+- **Handoffs is the to-do list between runs.** A scheduled run may not see the last chat, so anything unfinished goes there.
+- **"Only the owner edits" means edit it in that role,** by that role's rules. It keeps a quiz from rewriting the timetable.
+- **The Board lists the schedules.** Fill in "Where it runs" with the channel, thread or routine.
+
+Use several assistants only if the user already has them or asks for them.
 
 ## The six roles
 
@@ -30,11 +49,11 @@ Until a role exists, Main does its job.
 
 ## Rules that keep the crew working
 
-1. **The vault is the shared memory.** Channels on one platform may share memory, separate bots often don't, and two companies' AIs never do. Every agent starts by reading the profile (`Autopilot/Profile.md`), the Board and its open lines in Handoffs.
+1. **The vault is the shared memory.** A scheduled run may not see earlier chats, separate bots don't share memory, and two companies' AIs never do. Every run starts by reading the profile (`Autopilot/Profile.md`), the Board and its open lines in Handoffs.
 2. **Read directly, write your own.** Any agent may read the vault, except private folders and `Money/`. Only the owner edits a note, because two agents editing one note is how text gets lost.
 3. **Anyone may create a new note; Librarian files it.** A thought, a research result or a new Concept note is saved at once by whoever has it, so nothing waits. Then one handoff line tells Librarian. From then on the note belongs to its owner in the table above.
 4. **One calendar writer.** Only Scheduler writes tasks and calendar blocks. The others ask for time through Handoffs. This is the only way the hours add up.
-5. **One voice.** Main sends the messages. The rest post silently in their own place. The one exception is a quiz or test the user scheduled with Tester, and it counts towards `nudges`.
+5. **One voice.** Main sends the messages. The other roles run silently and leave their results in the vault or their own channel. The one exception is a quiz or test the user scheduled with Tester, and it counts towards `nudges`.
 
 Two notes have two writers, each with their own part:
 
@@ -43,17 +62,17 @@ Two notes have two writers, each with their own part:
 
 ## Set up
 
-Do these in order. Confirm before creating bots, channels or schedules.
+Do these in order. Confirm before creating channels, threads, bots or schedules.
 
 1. **Profile.** If it is missing, run the day 1 interview from `autopilot` once, with Main only. No other agent asks those questions again.
-2. **Obsidian skills and access.** Install the official Obsidian skills on every platform in the crew (list in `references/tools.md` of the `autopilot` skill). Then read `references/shared-notes.md`, set up access to the vault and prove it works: write a test line, then have the user see it on their own device. Do the same with one test task and one test calendar block.
-3. **Platform.** Read the matching file and follow it:
+2. **Obsidian skills and access.** Install the official Obsidian skills on the user's platform, or on each one if there are several (list in `references/tools.md` of the `autopilot` skill). Then read `references/shared-notes.md`, set up access to the vault and prove it works: write a test line, then have the user see it on their own device. Do the same with one test task and one test calendar block.
+3. **Platform.** Read the matching file and follow it. If you are the assistant being set up, show the filled-in text, and after the user's yes save it as your standing instructions instead of asking them to paste it back:
    - Claude Duet: `references/claude-duet.md` (channels that share one memory)
-   - Grok Bot: `references/grok-bot.md` (separate bots that share one computer)
-   - ChatGPT dots: `references/chatgpt-dots.md` (usually one dot, several threads)
+   - Grok Bot: `references/grok-bot.md` (one bot for every role; separate bots are optional)
+   - ChatGPT dots: `references/chatgpt-dots.md` (one dot, several threads)
    - More than one of these: also read `references/mixed.md`
-4. **Start with three:** Main, Scheduler and Librarian. Add Orchestrator, Tester and Social one at a time, once the first three work well together. If the user wants all six now, do that, but switch on the schedules in steps.
-5. **Fill in the brackets** in the pasted instructions from the profile. Never paste text with an empty bracket.
+4. **Start with three roles running:** Main, Scheduler and Librarian. Add the schedules for Orchestrator, Tester and Social one at a time, once the first ones have been useful. The user can still ask for any role from day 1.
+5. **Fill in the brackets** in the pasted instructions from the profile. Never paste text with an empty bracket: ask for that one setting. The review day and time are in `review`; if it is empty, use 18:00 on the day before `week_start`.
 6. **Schedules.** Create them, state the timezone, run each once by hand.
 7. **Board.** Write who owns what in `Autopilot/Board.md` (template at the end).
 
@@ -101,16 +120,16 @@ The user can give Orchestrator a job at any time, or a job to repeat every day. 
 - One job at a time, each with a clear "done means". If it is stuck after two honest tries, it stops and says what it tried.
 - Say what was checked and what wasn't. A finished job without a link to its result isn't finished.
 
-## Adding another agent
+## Adding another role
 
-Main may suggest a seventh agent for a special job, such as a job search or a launch. It needs all three: work that comes back every week, a reason none of the six can do it well, and a yes from the user.
+Main may suggest a seventh role for a special job, such as a job search or a launch. It needs all three: work that comes back every week, a reason none of the six can do it well, and a yes from the user.
 
 1. Main writes its name, job, owned notes, schedule and end date, and takes those notes off the old owner's list.
-2. After the yes, Main creates it if the app allows that. If not, Main gives the user the name and the text to paste.
+2. After the yes, Main gives it a channel, a thread or its own routine, or a separate bot if the user wants one. If the app can't do that by itself, Main gives the user the name and the text to paste.
 3. Main adds it to the Board, and tells the others in Handoffs.
 4. At the end date, its notes go back to one of the six and it is paused.
 
-For a one-off job, use Orchestrator instead. More agents mean more messages, more plan use and more places to lose things.
+For a one-off job, use Orchestrator instead. More roles mean more messages, more plan use and more places to lose things.
 
 ## Reset day
 

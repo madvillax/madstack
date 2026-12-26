@@ -11,7 +11,7 @@ Cloud agents work on their own computer, not the user's. A vault on a laptop is 
 | Way | Good for | Needs | Watch out for |
 |---|---|---|---|
 | **Obsidian Headless Sync** | An agent with a lasting cloud computer, such as Grok Bot | Obsidian Sync subscription, Node.js 22+ | Notes are stored on that provider's computer |
-| **Local folder access** | Duet's Mac app, a dot with local access, Claude Code, Codex | Computer on, app open, folder allowed | Nothing works while the computer sleeps |
+| **Local folder access** | Duet's Mac app, a dot with local access | Computer on, app open, folder allowed | Nothing works while the computer sleeps |
 | **Git** | People who already use Git | Private repository | Conflicts if two sides edit the same note |
 | **Cloud drive connector** | Agents with a Drive or similar connector | Vault kept in that drive | Don't combine with Obsidian Sync on the same folder |
 | **Copy and paste** | Trying it out | Nothing | The user must save each note |
@@ -26,7 +26,7 @@ The official `obsidian-headless` skill has every command. For a team, do it in t
 2. `npm install -g obsidian-headless` (needs a yes; if the cloud computer blocks the install or the connection, choose another way).
 3. The user opens the agent's computer and runs `ob login` themselves. Never ask for their password in chat. The same goes for the encryption password.
 4. `ob sync-setup --vault "NAME" --path /workspace/vault --device-name "agents"`. Use a path that the platform keeps between sessions.
-5. For the first days, set `ob sync-config --path /workspace/vault --mode pull-only`, so agents can read but their edits don't reach the user. Change to `bidirectional` when the user trusts the setup.
+5. Ask how to start. `bidirectional` lets the assistant's notes reach the user; the write test and every schedule need it. If the user would rather look around first, set `ob sync-config --path /workspace/vault --mode pull-only`, skip the write test, and switch to `bidirectional` before creating any schedule.
 6. Exclude private folders: `ob sync-config --path /workspace/vault --excluded-folders "Private"`. Add `Money` to that list if the user doesn't want agents to see spending; then nobody can log expenses for them there. Excluding is stronger than asking an agent not to look.
 7. Run `ob sync --path /workspace/vault` before and after each job, or leave one `--continuous` process running. One agent, Librarian, looks after this.
 

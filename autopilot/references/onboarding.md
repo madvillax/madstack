@@ -10,7 +10,7 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 - Offer only what you can really do here. Check your connected apps first, then say what each choice needs.
 - Don't argue with an answer. You may add one useful fact, once, and then follow their choice.
 - Don't infer personal things from hints. Ask, or leave it empty.
-- After the last round, show the profile, ask what is wrong, and save it. Then test each app with one harmless item, such as a note called "Autopilot test", and do one useful thing straight away.
+- After the last round, show the profile, ask what is wrong, and save it. Then test each app with one harmless item, such as a note called "Autopilot test", and do one useful thing straight away. If `flightcrew` is installed, carry on with its setup, so the roles and schedules start working.
 
 ## Round 1: your apps
 
@@ -50,6 +50,7 @@ A photo or screenshot of a class timetable is a fine answer to the "fixed" quest
 | Which rating scale do you like? | `rating_max` | 5 | Kepano uses 7 points to get more detail near the top |
 | Daily notes: just a date to link to, or a place to journal? | `daily_note` | `links` | Kepano leaves his empty |
 | When does your week start? | `week_start` | Monday | |
+| Which day and time suit a weekly review? | `review` | 18:00 on the day before `week_start` | |
 | New to-do list each week, or carry everything over? | `todo_style` | `fresh` | Kepano writes a new list from memory and lets forgotten items go |
 | How much may I write for you? `ask` / `draft` / `write` | `ai_writing` | `ask` | Kepano won't delegate his reviews |
 | How many nudges a day at most, and when should I stay quiet? | `nudges`, `quiet_hours` | 3; from `sleep_by` to `wake` | |

@@ -58,45 +58,37 @@ Install them next to this skill, on every AI that touches the vault. Ask before 
 
 | Where | How |
 |---|---|
-| Claude, Duet | Claude plugin directory: Obsidian |
-| Claude Code | `claude plugin marketplace add obsidianmd/obsidian-skills`, then `claude plugin install obsidian@obsidian-skills` |
-| ChatGPT, Codex, dots | ChatGPT plugin directory: Obsidian. In a terminal: `codex plugin marketplace add obsidianmd/obsidian-skills`, then install Obsidian from the plugin directory |
+| Claude Duet | Claude plugin directory: Obsidian |
 | Grok Bot | "Obsidian for Grok Bot" plugin page: Add to Grok Bot |
-| Cursor | Cursor Marketplace: Obsidian |
-| Antigravity | `agy plugin install obsidian@antigravity-plugins-partners` |
-| Hermes Agent | `hermes plugins install obsidian` |
-| Kiro | `kiro-cli powers install obsidian` |
-| OpenClaw | `openclaw plugins install @obsidian/obsidian` |
-| Copilot, OpenCode and others | `npx skills add https://github.com/obsidianmd/obsidian-skills` |
+| ChatGPT dots | ChatGPT plugin directory: Obsidian |
 
 The skills teach an AI how to work with Obsidian. They don't give it access to the vault; that still comes from "Reaching the vault" above. A cloud AI can't use `obsidian-cli` on the user's computer.
 
 ## Install this skill
 
-It is a folder in the open Agent Skills format, so any app that supports skills can load it. If an app has no skill support, paste `SKILL.md` and `references/onboarding.md` into its custom instructions or project files. The script won't run there; everything else works.
+Add `autopilot` and `flightcrew` from https://github.com/madvillax/madstack; its README has the steps for each assistant. If the user's plan can't add skills, use the text to paste in `flightcrew`'s page for their platform. The script won't run there; everything else works.
 
 ## Where each AI remembers
 
 | App | Remembers in | Why the profile still matters |
 |---|---|---|
-| Claude | Account memory | Other AIs can't see it |
-| ChatGPT | Saved memory | Other AIs can't see it |
+| Claude Duet | Account memory, shared by all channels | Other AIs can't see it |
+| ChatGPT dots | ChatGPT memory and the dot's own notes | A new task may not get the full chat history |
 | Grok Bot | Each bot's own memory | Even other bots can't see it |
-| Coding agents | `CLAUDE.md`, `AGENTS.md` or similar | It should point to the profile, not copy it |
 
 ## Schedules
 
 Use the app's own scheduled tasks, routines or reminders. If it has none, offer calendar events with the prompt in the description. A promise to "remind you later" without a real schedule is false, so don't make one.
 
-Work out the times from the profile and confirm them before creating anything:
+If `flightcrew` is installed, use the schedule on its page for the user's platform instead of this table. Otherwise work out the times from the profile and confirm them before creating anything:
 
 | Task | When | Prompt |
 |---|---|---|
 | Morning start | `wake` + 30 min | "Use autopilot. Start my day." |
 | Recall | in or just before `energy_peak` | "Use autopilot. Quiz me on what is due, 10 minutes." |
 | Close the day | `sleep_by` - 90 min | "Use autopilot. Close my day." |
-| Weekly review and new timetable | the evening before `week_start` | "Use autopilot. Weekly review, then build next week's timetable." |
-| Monthly review and budget | first weekend of the month | "Use autopilot. Monthly review." |
+| Weekly review and new timetable | `review` | "Use autopilot. Weekly review, then build next week's timetable." |
+| Monthly review and budget | with the last weekly review of the month | "Use autopilot. Monthly review." |
 
 Reset day check-ins are one-off reminders for that day, never a repeating schedule. Put the question itself in the reminder (`direction.md`).
 

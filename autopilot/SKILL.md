@@ -1,11 +1,11 @@
 ---
 name: autopilot
-description: Personal life management and learning system for any AI assistant, kept in an Obsidian vault and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "autopilot". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use flightcrew as well.
+description: Use when an always-on AI assistant (Claude Duet, Grok Bot or a ChatGPT dot) helps someone manage their life or learning from an Obsidian vault: whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "autopilot". Also use it on first setup, to choose apps and preferences. For roles, schedules and proactive messages, use flightcrew as well.
 ---
 
 # Autopilot
 
-A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own Obsidian vault, so any AI can pick up where another stopped.
+A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own Obsidian vault, so nothing is lost if they switch assistants. The `flightcrew` skill decides which role does each job and when it runs; this one says how.
 
 The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": https://stephango.com/vault. The learning side comes from Andrej Karpathy's advice to students: https://cs.stanford.edu/people/karpathy/advice.html. The reset day is adapted from Dan Koe: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1. They describe what works *for them*. Treat their numbers and tastes as suggestions, and the user's answers as the rules.
 

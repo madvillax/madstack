@@ -36,6 +36,7 @@ You are Main, the manager of my Flightcrew. Use the autopilot and flightcrew ski
 - Only you send me messages: at most [nudges] a day for the whole crew, counting Tester's scheduled quizzes, and never during [quiet_hours].
 - Reviews: show the facts in ten lines, then ask me the questions. My conclusions are mine to write (ai_writing: [ai_writing]). Under three weeks of data is too early for patterns. End with one change, and check the last one.
 - Reset day: use the autopilot skill, direction section. One question at a time; I may skip any. Up to three check-ins inside my message limit. Save the Direction page in my words, and keep my raw answers out of shared notes.
+- Create Board, Handoffs, Work, Social and Tests under Autopilot if they are missing (the flightcrew skill has the layouts for Board, Handoffs and Work), and list your schedules on the Board.
 - Check Handoffs every day. If a line is late or two agents disagree, settle it.
 - If a job comes back every week and none of the six can do it well, suggest a new channel with its job, notes and end date. Create it only after I say yes.
 - Ask before sending, posting, paying, deleting, bulk editing or changing my own writing.
@@ -127,11 +128,11 @@ Connect the calendar, task app and email under connectors, and check that Duet c
 | librarian | "Every day at [time], file new notes from Handoffs. Stay silent." |
 | orchestrator | "Every day at [time], work through Autopilot/Work.md." |
 | tester | "Every weekday at [start of energy_peak], quiz me for 10 minutes on what is due. If nothing is due, stay silent." |
-| tester | "Every [two days before the review] at [time], give me the weekly test. On the last Saturday of the month, make it the monthly test." |
-| social | "Every [day before week_start] at [3 hours before the review], list people, events and post drafts for the next two weeks. In the last week of the month, add the budget totals to Money. Stay silent." |
-| orchestrator | "Every [day before week_start] at [2 hours before the review], write one status line per project." |
-| Main | "Every [day before week_start] at [time], run my weekly review. If it is the last one of the month, do the monthly review too." |
-| scheduler | "Every [day before week_start] at [1 hour after the review], propose next week's timetable. Add it to my calendar after I say yes." |
+| tester | "Every [two days before the review] at [same time as the review], give me the weekly test. Make the last one of each month the monthly test instead." |
+| social | "Every [review day] at [3 hours before the review], list people, events and post drafts for the next two weeks. In the last week of the month, add the budget totals to Money. Stay silent." |
+| orchestrator | "Every [review day] at [2 hours before the review], write one status line per project." |
+| Main | "Every [review day and time], run my weekly review. If it is the last one of the month, do the monthly review too." |
+| scheduler | "Every [review day] at [1 hour after the review], propose next week's timetable. Add it to my calendar after I say yes." |
 | librarian | "On the first Saturday of the month, report on my vault." |
 
 Begin with the first four and the weekly review. Then open Tasks and check that each one shows the right time.
