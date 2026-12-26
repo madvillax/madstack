@@ -6,7 +6,7 @@ Do this only if the user already pays for more than one, or one of them does som
 
 1. **One Main on one platform.** Turn off proactive briefs and check-ins on the others, or the user gets three morning messages.
 2. **Split by role, never by day.** A role lives on one platform, so its files have one owner.
-3. **No direct talk between platforms.** They communicate through Lockin Handoffs only.
+3. **No direct talk between platforms.** They communicate through Autopilot Handoffs only.
 4. **One vault, with the official Obsidian skills on every platform.** Each platform may reach the vault in its own way (`shared-notes.md`), but sync it with one service only, and test a write from each platform.
 5. **At least 15 minutes** between scheduled jobs on different platforms, so changes have time to sync.
 6. **Put the platform on the Board** next to each role, so any agent can see who is who.

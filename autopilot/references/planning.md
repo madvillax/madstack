@@ -23,7 +23,7 @@ Recall: 6 concepts, about 10 min, before lunch
 Watch: assignment due tomorrow 17:00, about 1 h left
 ```
 
-One must-do, at most three others. If `Lockin/Direction.md` is filled in and no deadline needs the slot, take the must-do from its one-month project. If the user reports low energy or a bad night, swap in lighter work and move the must-do; don't lecture. If the day changes, rebuild it as in `timetable.md`.
+One must-do, at most three others. If `Autopilot/Direction.md` is filled in and no deadline needs the slot, take the must-do from its one-month project. If the user reports low energy or a bad night, swap in lighter work and move the must-do; don't lecture. If the day changes, rebuild it as in `timetable.md`.
 
 "What now?" gets one answer: the thing that fits the time and energy they have right now, and its first physical step.
 

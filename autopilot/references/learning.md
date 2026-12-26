@@ -53,7 +53,7 @@ Start `exam_days` before a big exam and `midterm_days` before a small one. If th
 
 1. **See the whole thing.** List every topic. For each: estimated hours, marks or weight, and confidence.
 2. **Read past papers first,** ideally from the same teacher. Don't solve them yet. Note the question types, how marks are split and what repeats.
-3. **Schedule backwards** with `lockin.sh exam`. It puts more marks per hour first, and keeps day 1 for past papers and the last day for a mock, weak spots and the summary sheet. This stops the classic mistake of spending four days on chapter 1.
+3. **Schedule backwards** with `autopilot.sh exam`. It puts more marks per hour first, and keeps day 1 for past papers and the last day for a mock, weak spots and the summary sheet. This stops the classic mistake of spending four days on chapter 1.
 4. **If it doesn't fit, choose openly.** Options: more hours, fewer topics, or a lighter first pass on low-mark topics. Never close the gap by cutting the user's sleep.
 5. **Write a summary sheet** for the whole course on a page or two, by hand if they like. It helps even when it isn't allowed in the exam, because making it forces choices.
 6. **Work alone, then with others,** unless `study_company` says otherwise. Near the end, explaining to someone who knows less is the best test of all.
@@ -90,7 +90,7 @@ Correct content first, then structure, then language. Correcting everything at o
 
 ## Mistake log
 
-`Lockin/Mistakes.md`, one line each:
+`Autopilot/Mistakes.md`, one line each:
 
 `- 2026-12-25 [[Graphs]] | off-by-one in BFS levels | cause: guessed the loop condition | fix: trace a 3-node case`
 

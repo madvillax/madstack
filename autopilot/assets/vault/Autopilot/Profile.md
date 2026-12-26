@@ -5,7 +5,7 @@ language:
 vault:
 tasks_home:
 calendar:
-calendar_name: Lockin
+calendar_name: Autopilot
 calendar_write: ask
 reminders:
 meeting_source: paste

@@ -6,14 +6,14 @@ Skills I've built to get the most out of my AI agents. Each one is a folder of p
 
 | Skill | What it does |
 |---|---|
-| [**lockin**](lockin/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in your own Obsidian vault. |
-| [**lockin-squad**](lockin-squad/SKILL.md) | Splits lockin across six agents that share one vault, so each has a clear job and they don't talk over each other. |
+| [**autopilot**](autopilot/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in your own Obsidian vault. |
+| [**flightcrew**](flightcrew/SKILL.md) | Splits autopilot across six agents that share one vault, so each has a clear job and they don't talk over each other. |
 
 ## Install
 
 You need [Obsidian](https://obsidian.md) and two sets of skills: Obsidian's own, and these.
 
-**1. The official Obsidian skills.** They teach your AI how to read and write a vault properly. Lockin uses them for all its vault work.
+**1. The official Obsidian skills.** They teach your AI how to read and write a vault properly. Autopilot uses them for all its vault work.
 
 | Your AI | How to add them |
 |---|---|
@@ -33,12 +33,12 @@ npx skills add madvillax/madstack
 Just want one? Add its name:
 
 ```bash
-npx skills add madvillax/madstack --skill lockin
+npx skills add madvillax/madstack --skill autopilot
 ```
 
-You can also copy a folder into wherever your agent keeps its skills. If your app doesn't support skills, paste in `lockin/SKILL.md` and `lockin/references/onboarding.md` as custom instructions.
+You can also copy a folder into wherever your agent keeps its skills. If your app doesn't support skills, paste in `autopilot/SKILL.md` and `autopilot/references/onboarding.md` as custom instructions.
 
-## lockin
+## autopilot
 
 Say **"set me up"** first. It asks which vault, calendar and task app you use and how you like to work, saves the answers to a profile, and follows them from then on.
 
@@ -58,15 +58,15 @@ It asks before deleting, sending or rewriting anything of yours, and it keeps nu
 
 ### Helper script
 
-Dates, clashes and sums are easy for an AI to get wrong, so [`lockin.sh`](lockin/scripts/lockin.sh) does them. It needs only a shell and `awk`, and runs on macOS, Linux, WSL and Git Bash.
+Dates, clashes and sums are easy for an AI to get wrong, so [`autopilot.sh`](autopilot/scripts/autopilot.sh) does them. It needs only a shell and `awk`, and runs on macOS, Linux, WSL and Git Bash.
 
 ```bash
-sh lockin/scripts/lockin.sh init ~/Notes    # add starter files, never overwrites
-sh lockin/scripts/lockin.sh due ~/Notes     # what to recall today
-sh lockin/scripts/lockin.sh                 # every command
+sh autopilot/scripts/autopilot.sh init ~/Notes    # add starter files, never overwrites
+sh autopilot/scripts/autopilot.sh due ~/Notes     # what to recall today
+sh autopilot/scripts/autopilot.sh                 # every command
 ```
 
-## lockin-squad
+## flightcrew
 
 Six agents that work together through your vault. Start with Main, Scheduler and Librarian, then add the rest.
 
@@ -81,13 +81,13 @@ Six agents that work together through your vault. Start with Main, Scheduler and
 
 They pass work to each other through one shared list. Nothing gets sent, posted, paid for, deleted or merged without your yes.
 
-It comes with ready-to-paste instructions for [Claude Duet](lockin-squad/references/claude-duet.md), [Grok Bot](lockin-squad/references/grok-bot.md), [ChatGPT dots](lockin-squad/references/chatgpt-dots.md), or [a mix of them](lockin-squad/references/mixed.md). Install `lockin` too, because it holds the methods.
+It comes with ready-to-paste instructions for [Claude Duet](flightcrew/references/claude-duet.md), [Grok Bot](flightcrew/references/grok-bot.md), [ChatGPT dots](flightcrew/references/chatgpt-dots.md), or [a mix of them](flightcrew/references/mixed.md). Install `autopilot` too, because it holds the methods.
 
 ## Credits
 
-Lockin builds on:
+Autopilot builds on:
 
-- **Obsidian**, [obsidian-skills](https://github.com/obsidianmd/obsidian-skills), the official skills lockin relies on
+- **Obsidian**, [obsidian-skills](https://github.com/obsidianmd/obsidian-skills), the official skills autopilot relies on
 - **Steph Ango (kepano)**, [How I use Obsidian](https://stephango.com/vault), for notes and reviews
 - **Andrej Karpathy**, [advice to students](https://cs.stanford.edu/people/karpathy/advice.html), for studying and exams
 - **Dan Koe**, [How to fix your entire life in 1 day](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), for the reset day

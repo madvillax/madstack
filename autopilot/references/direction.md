@@ -37,7 +37,7 @@ One question at a time. Pen and paper is a good choice; the user can bring back 
 
 ## Check-ins (reset day only)
 
-Up to three short questions during the day, to catch autopilot while it happens. They count towards `nudges`, never fall in `quiet_hours`, and avoid `fixed` blocks. If `nudges` is 0, skip them. Confirm the times first, and create real reminders (`tools.md`) that hold the question itself.
+Up to three short questions during the day, to catch drifting while it happens. They count towards `nudges`, never fall in `quiet_hours`, and avoid `fixed` blocks. If `nudges` is 0, skip them. Confirm the times first, and create real reminders (`tools.md`) that hold the question itself.
 
 | Around | Ask |
 |---|---|
@@ -59,7 +59,7 @@ One line is enough for an answer, and no answer is fine too. Don't chase.
 
 ## The Direction page
 
-Save evening answers 3 to 7 on one page, in the user's words: `Lockin/Direction.md` (from `assets/vault/Lockin/Direction.md`). Edit it only with the user.
+Save evening answers 3 to 7 on one page, in the user's words: `Autopilot/Direction.md` (from `assets/vault/Autopilot/Direction.md`). Edit it only with the user.
 
 | Part | Holds | Lives as |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 ## Official Obsidian skills
 
-Install them on every platform that touches the vault (`references/tools.md` in the `lockin` skill has the list). Then every agent writes the same Markdown, whichever company made it. They teach an agent how to work in a vault; they don't give it access. That is the next step.
+Install them on every platform that touches the vault (`references/tools.md` in the `autopilot` skill has the list). Then every agent writes the same Markdown, whichever company made it. They teach an agent how to work in a vault; they don't give it access. That is the next step.
 
 ## Reaching the vault
 
@@ -36,7 +36,7 @@ In `pull-only` mode, never say a note has been saved to the vault.
 
 - Connect the task app and the calendar on Scheduler's platform only. Other agents may get read access to the calendar, but not write access.
 - Connect email and code tools where Orchestrator runs, and social accounts only where Social runs. Give no agent more access than its role needs.
-- The user creates a calendar called "Lockin" (or the name in `calendar_name`).
+- The user creates a calendar called "Autopilot" (or the name in `calendar_name`).
 - **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let Scheduler write to Google Calendar; the blocks then show in Apple Calendar.
 - **Apple Reminders:** the Claude app on iPhone or iPad can add items when the user asks there. Don't count on scheduled cloud runs reaching it. If tasks must appear on their own, pick a task app with a connector.
 
