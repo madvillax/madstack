@@ -1,10 +1,26 @@
-# Notes in Obsidian (or a plain folder)
-
-Use this when `notes_home` is `obsidian` or `folder`. For Notion, read `notion.md`.
+# Notes in Obsidian
 
 A vault is a folder of Markdown files. Keep it that way: it should still make sense in ten years, in any editor, with no AI at all.
 
-If the official Obsidian plugin (`obsidianmd/obsidian-skills`) is available, use its skills for syntax: `obsidian-markdown` for notes, `obsidian-bases` for views, `obsidian-cli` when the desktop app is running, `obsidian-headless` to sync a vault without the app, `defuddle` for web pages, `json-canvas` for maps and `knap` to make many notes from data.
+## Use the official Obsidian skills
+
+Obsidian publishes its own skills for Claude, ChatGPT, Codex and other AIs: `obsidianmd/obsidian-skills`. They know the syntax and the commands; this skill knows what to write and when. Load the matching one before you do the job:
+
+| Job | Official skill |
+|---|---|
+| Write or edit any note: properties, links, embeds, callouts | `obsidian-markdown` |
+| Search, read, append, rename, move or set properties while the desktop app is open | `obsidian-cli` |
+| Add or change an overview in `Categories/` | `obsidian-bases` |
+| Save a web page to `Clippings/` | `defuddle` |
+| Draw a syllabus, project or idea map | `json-canvas` |
+| Turn a list or CSV into many notes, such as a syllabus into concept notes | `knap` |
+| Sync the vault on a computer without the desktop app | `obsidian-headless` |
+
+- **They're missing:** offer the install for the user's app from `tools.md`, once. Without them, edit the Markdown files directly in the house style below.
+- **They disagree with this skill:** theirs wins on syntax and commands. The profile and this skill win on where notes go, what they say and what needs a yes.
+- **Dates, recall, timetable and budget:** use `lockin.sh`. The official skills don't work these out.
+- **Rename and move** with `obsidian-cli` when you can, so links to the note get updated.
+- **Never publish.** `obsidian-headless` can also put notes on a public website. Do that only if the user asks for it and has seen the list of notes.
 
 ## Layout
 
@@ -32,7 +48,7 @@ If the official Obsidian plugin (`obsidianmd/obsidian-skills`) is available, use
 - Property names are short and shared between templates: `start`, not `start-date`.
 - Use a list when a property could ever hold more than one value.
 - Link the first mention of a person, place, book or idea, even if that note doesn't exist yet. An unresolved link marks something worth writing later.
-- Standard Markdown plus Obsidian links and properties. No plugin-only syntax.
+- Standard Markdown plus Obsidian links and properties. No syntax that needs a community plugin.
 
 A fixed style saves a hundred small decisions. If the user breaks the style on purpose twice, update the profile instead of correcting them.
 

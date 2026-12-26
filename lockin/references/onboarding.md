@@ -16,13 +16,16 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 
 | Ask | Setting | Choices |
 |---|---|---|
-| Where should your notes live? | `notes_home` | Obsidian, Notion, or a plain folder |
-| Where do you want to see your tasks? | `tasks_home` | In your notes, Google Tasks, Apple Reminders, Todoist, Notion, another app |
-| Which calendar should show your timetable? | `calendar` | Google Calendar, Apple Calendar, Outlook, Notion Calendar, none |
+| Which Obsidian vault should I use? | `vault` | Its name or folder; a new one is fine |
+| Where do you want to see your tasks? | `tasks_home` | In your notes, Google Tasks, Apple Reminders, Todoist, another app |
+| Which calendar should show your timetable? | `calendar` | Google Calendar, Apple Calendar, Outlook, none |
 | May I add timetable blocks myself, or ask each week? | `calendar_write` | `ask` (default), `auto` for my own blocks only, `never` |
 | Where should reminders reach you? | `reminders` | This app, calendar alerts, the task app |
 
-If they can't decide on notes, help in two lines. **Obsidian:** files on your own computer, works offline and lasts, but cloud AIs need extra setup to reach it. **Notion:** easy for cloud AIs and phones to reach, but it needs internet and lives in Notion's format. If they already use one, stay there.
+Notes always live in Obsidian: files on the user's own computer that work offline and last. Two things to settle here:
+
+- **No vault yet:** they install Obsidian from https://obsidian.md and create one. If their notes are in another app, Obsidian's own Importer plugin can copy many formats in.
+- **Official Obsidian skills:** check that you have them. If not, offer the install for this app (`tools.md`). A cloud AI also needs a way to reach the vault, so set that up now.
 
 If they chose a calendar, ask them to create one called "Lockin" (or another name, saved in `calendar_name`) for your blocks. Then read `references/tools.md` for how to connect each choice.
 
@@ -88,7 +91,7 @@ Don't ask these on day 1. Ask once when they first come up, then save the answer
 | First clash | "When two things clash, which kind usually wins?" |
 | First meeting note | "Should your actions become tasks automatically?" |
 | First missed habit | "Shall I remind you, or only show the count on review day?" |
-| First private topic | "Should any folder or page be off limits to me?" (save in `private`) |
+| First private topic | "Should any folder or note be off limits to me?" (save in `private`) |
 
 ## Never fixed for anyone
 
@@ -107,8 +110,8 @@ These describe how memory and planning work, so they stay on unless the user tur
 
 ## Save it
 
-1. Write the profile from `assets/vault/Lockin/Profile.md`. In Notion, make a page called "Profile" with the same settings as a two-column table. This is the source of truth.
-2. Save a short copy in your own memory: name, timezone, sleep range, `notes_home`, `tasks_home`, `calendar`, rating scale, `ai_writing`, `nudges`, `quiet_hours`, and where the full profile is.
+1. Write the profile from `assets/vault/Lockin/Profile.md`. This is the source of truth.
+2. Save a short copy in your own memory: name, timezone, sleep range, `vault`, `tasks_home`, `calendar`, rating scale, `ai_writing`, `nudges`, `quiet_hours`, and where the full profile is.
 3. Keep health, money, religion and other private details out of your own memory unless the user asks for them there. In the profile, write only the practical effect, such as "no tasks 13:00-14:00 on Friday".
 4. If you can't save to memory, say so, and offer the profile text to paste into the app's custom instructions.
 
@@ -118,4 +121,4 @@ Edit the one setting, add a line under **Changes** with the date and reason, and
 
 If the data disagrees with a setting (tasks planned for the peak hours keep slipping, say), propose a change. Don't make it silently.
 
-**Changing apps:** copy first, check, then switch the setting. Leave the old notes where they are and mark the old profile "moved". Never run two homes at once.
+**Changing the task app, calendar or vault:** copy first, check, then switch the setting. For a new vault, leave the old one where it is and mark its profile "moved". Never run two homes at once.

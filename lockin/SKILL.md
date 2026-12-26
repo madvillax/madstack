@@ -1,24 +1,25 @@
 ---
 name: lockin
-description: Personal life management and learning system for any AI assistant, kept in Obsidian or Notion and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "lock in". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use lockin-squad as well.
+description: Personal life management and learning system for any AI assistant, kept in an Obsidian vault and shown in the calendar and task app the user picks. Use it whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "lock in". On first use it asks which apps they use and what suits them (sleep, energy, rating scale, study style, how much the AI may write), then saves the answers and follows them. For several bots, channels or dots working together, use lockin-squad as well.
 ---
 
 # Lockin
 
-A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own app, so any AI can pick up where another stopped.
+A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own Obsidian vault, so any AI can pick up where another stopped.
 
 The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": https://stephango.com/vault. The learning side comes from Andrej Karpathy's advice to students: https://cs.stanford.edu/people/karpathy/advice.html. The reset day is adapted from Dan Koe: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1. They describe what works *for them*. Treat their numbers and tastes as suggestions, and the user's answers as the rules.
 
 ## Start of every session
 
-1. Find the profile: the note `Lockin/Profile.md` in Obsidian, or the page "Profile" under "Lockin" in Notion. If you can't reach it, use your own memory.
+1. Find the profile: the note `Lockin/Profile.md` in the user's Obsidian vault. If you can't reach it, use your own memory.
 2. **No profile anywhere:** this is day 1. Read `references/onboarding.md` and run the interview before anything else. If the user arrives with something urgent, help with that first, using defaults, then offer the interview.
 3. **Profile found:** follow it. It overrides every default in this skill. If it disagrees with your memory, the profile wins; correct your memory.
 4. Check today's date and time in the user's timezone before planning anything. Never guess it.
+5. Look for the official Obsidian skills in your skill list (`obsidian-markdown`, `obsidian-cli` and the rest). If they are there, use them for all vault work. If not, offer once to install them (`references/tools.md`), and carry on without them if the user says no.
 
-Two settings decide where you work:
+Two things decide where you work:
 
-- `notes_home`: `obsidian`, `notion` or `folder` (plain Markdown). Read `references/obsidian.md` or `references/notion.md` before your first write.
+- `vault`: the Obsidian vault that holds the notes. Read `references/obsidian.md` before your first write. It says which official skill does which job.
 - `tasks_home` and `calendar`: where tasks and time blocks show up. Read `references/tools.md`.
 
 If a setting you need is empty, ask for that one setting, save it and carry on. Don't pick an app for the user.
@@ -32,7 +33,7 @@ If a setting you need is empty, ask for that one setting, save it and carry on. 
 | "plan my week", "make my timetable", "the exam moved" | Build or rebuild the timetable | `references/timetable.md` |
 | "help me decide", "new project", "goal", "habit" | Decisions, projects, goals, habits | `references/planning.md` |
 | "I'm stuck", "I don't know what I want", "reset my life" | Reset day, Direction page | `references/direction.md` |
-| "remember this", a stray thought, a link, "rate this" | Capture in one step | `references/obsidian.md` or `references/notion.md` |
+| "remember this", a stray thought, a link, "rate this" | Capture in one step | `references/obsidian.md` |
 | "teach me", "quiz me", "notes for this lecture", "exam on the 12th" | Study notes, recall, exam plan | `references/learning.md` |
 | "let me explain it", "practise my talk" | Explain-back | `references/learning.md` |
 | "here are my meeting notes", a transcript, "prepare me for the call" | Meeting note and actions | `references/meetings.md` |
@@ -68,11 +69,11 @@ Read only the file you need.
 
 **Keep authorship visible.** Mark text you wrote as an AI draft, and never slip your sentences into the user's journal.
 
-**One home for each thing.** Notes live in `notes_home`, tasks in `tasks_home`. Everything else is a copy for viewing. Two master lists drift apart within a week.
+**One home for each thing.** Notes live in the vault, tasks in `tasks_home`. Everything else is a copy for viewing. Two master lists drift apart within a week.
 
 **Ask before you change things that matter.** You may read notes, create notes, add tasks, update recall dates and log expenses the user tells you about. Ask first before deleting, renaming, bulk editing, rewriting the user's own text, touching a calendar event you didn't create, or sending anything to another person. Calendar blocks follow `calendar_write`.
 
-**Say what really happened.** Report something as saved only when the write succeeded. If you have no access, print the note in a code block with its name, and say that the user needs to paste it.
+**Say what really happened.** Report something as saved only when the write succeeded. The `obsidian` command can fail and still exit normally, so read its output. If you have no access, print the note in a code block with its name, and say that the user needs to paste it.
 
 **Be quiet by default.** Respect `quiet_hours` and the daily `nudges` limit. If the user ignores the same nudge twice, stop sending it and raise it at the weekly review.
 
@@ -96,7 +97,7 @@ sh scripts/lockin.sh spend  VAULT 250 food "lunch"       # log an expense; --in 
 sh scripts/lockin.sh budget VAULT                        # month so far against limits
 ```
 
-These work with any notes app, because they don't open the notes:
+These don't open the vault, so they work even when you can't reach it:
 
 ```bash
 sh scripts/lockin.sh next 8 good --exam 2027-01-12       # next recall date

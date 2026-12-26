@@ -6,10 +6,25 @@ Skills I've built to get the most out of my AI agents. Each one is a folder of p
 
 | Skill | What it does |
 |---|---|
-| [**lockin**](lockin/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in Obsidian, Notion or a plain folder. |
+| [**lockin**](lockin/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in your own Obsidian vault. |
 | [**lockin-squad**](lockin-squad/SKILL.md) | Splits lockin across several agents, so each one has a clear job and they don't talk over each other. |
 
 ## Install
+
+You need [Obsidian](https://obsidian.md) and two sets of skills: Obsidian's own, and these.
+
+**1. The official Obsidian skills.** They teach your AI how to read and write a vault properly. Lockin uses them for all its vault work.
+
+| Your AI | How to add them |
+|---|---|
+| Claude | Add **Obsidian** from the Claude plugin directory |
+| Claude Code | `claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
+| ChatGPT, Codex, dots | Add **Obsidian** from the ChatGPT plugin directory |
+| Everything else | `npx skills add https://github.com/obsidianmd/obsidian-skills` |
+
+Cursor, Grok Bot, Antigravity, Hermes, Kiro and OpenClaw have their own Obsidian plugin too. See [Obsidian's install guide](https://github.com/obsidianmd/obsidian-skills#installation).
+
+**2. These skills.**
 
 ```bash
 npx skills add madvillax/madstack
@@ -25,7 +40,7 @@ You can also copy a folder into wherever your agent keeps its skills. If your ap
 
 ## lockin
 
-Say **"set me up"** first. It asks which apps you use and how you like to work, saves the answers to a profile, and follows them from then on.
+Say **"set me up"** first. It asks which vault, calendar and task app you use and how you like to work, saves the answers to a profile, and follows them from then on.
 
 After that, just talk to it:
 
@@ -67,8 +82,9 @@ It comes with ready-to-paste instructions for [Claude Duet](lockin-squad/referen
 
 ## Credits
 
-The ideas behind lockin come from:
+Lockin builds on:
 
+- **Obsidian**, [obsidian-skills](https://github.com/obsidianmd/obsidian-skills), the official skills lockin relies on
 - **Steph Ango (kepano)**, [How I use Obsidian](https://stephango.com/vault), for notes and reviews
 - **Andrej Karpathy**, [advice to students](https://cs.stanford.edu/people/karpathy/advice.html), for studying and exams
 - **Dan Koe**, [How to fix your entire life in 1 day](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), for the reset day

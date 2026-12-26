@@ -7,7 +7,7 @@ Do this only if the user already pays for more than one, or one of them does som
 1. **One Lead on one platform.** Turn off proactive briefs and check-ins on the others, or the user gets three morning messages.
 2. **Split by role, never by day.** A role lives on one platform, so its files have one owner.
 3. **No direct talk between platforms.** They communicate through Lockin Handoffs only.
-4. **One notes home and one way in** for everyone, tested from each platform. Notion is usually simpler here, because each platform connects to it directly and nothing needs syncing.
+4. **One vault, with the official Obsidian skills on every platform.** Each platform may reach the vault in its own way (`shared-notes.md`), but sync it with one service only, and test a write from each platform.
 5. **At least 15 minutes** between scheduled jobs on different platforms, so changes have time to sync.
 6. **Put the platform on the Board** next to each role, so any agent can see who is who.
 
@@ -23,7 +23,7 @@ Match the role to the access it needs, not to a brand:
 | Library | Many file edits, web reading | has a lasting computer or local folder access |
 | Review | Reading a lot of notes, careful questions | the user enjoys talking to |
 
-Example for a student who builds software, with two platforms: **Duet** for Lead, Projects and Review (one shared memory, calendar and email connected); **Grok Bot** for Study and Library (Notion connected, or the Obsidian vault synced to its cloud computer). A dot could replace either side. Try it for two weeks and move a role if it doesn't fit.
+Example for a student who builds software, with two platforms: **Duet** for Lead, Projects and Review (one shared memory, calendar and email connected); **Grok Bot** for Study and Library (the vault synced to its cloud computer). A dot could replace either side. Try it for two weeks and move a role if it doesn't fit.
 
 ## Moving a role
 

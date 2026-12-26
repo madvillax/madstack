@@ -47,7 +47,7 @@ Read the weekly notes, not the raw days. Ask:
 5. Which setting in your profile is wrong now?
 6. If `money: on`: where did the money go, and is any limit wrong? (`money.md`)
 
-Add the random revisit from `obsidian.md` (in Notion, open three random old rows), and the "beyond grades" questions from `learning.md` for students.
+Add the random revisit from `obsidian.md`, and the "beyond grades" questions from `learning.md` for students.
 
 ## Yearly review (one or two sittings)
 

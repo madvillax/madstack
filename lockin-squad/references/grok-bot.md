@@ -6,10 +6,9 @@ Checked December 2026. Follow the app if it differs.
 
 - You make separate bots, each with its **own** chat and memory. What you tell one, another doesn't know. That makes the profile in your notes essential here.
 - All your bots share **one** cloud computer: files, browser logins and command-line logins. A separate bot is not a privacy wall.
-- **Notion:** connect it once and every bot can reach it. Skip the next line.
-- **Obsidian:** keep the vault in `/workspace`, for example `/workspace/vault`. App updates can remove files kept elsewhere, and "Erase computer" removes everything, so there must be another copy (Obsidian Sync or Git).
+- **Your vault:** keep it in `/workspace`, for example `/workspace/vault`. App updates can remove files kept elsewhere, and "Erase computer" removes everything, so there must be another copy (Obsidian Sync or Git).
 - Personal bots may not have a description field. Put the job in the **first message** and ask the bot to remember it.
-- Skills are run with `/`. Check that each bot can see `lockin` (and the Obsidian plugin if you use it), and add them where they are missing.
+- Skills are run with `/`. Check that each bot can see `lockin` and the official Obsidian plugin ("Obsidian for Grok Bot"), and add them where they are missing.
 - Scheduled work is called a routine. Always give the timezone, check "When to run", and run it once by hand.
 - In a group chat an unaddressed message can wake every bot and use the plan's allowance. Talk to one bot by name. Use groups only for a real joint decision.
 - Leave Auto Review on, and purchases on "Confirm".
@@ -33,7 +32,7 @@ Send this first, with the role filled in:
 
 ```
 Remember this as your permanent job. You are [role] in my Lockin squad.
-Shared notes: [the vault at /workspace/vault, or the Lockin page in Notion]. At the start of every chat and every routine, read Profile, Board and your open lines in Handoffs, all under Lockin. The profile overrides your defaults and your own memory.
+Shared notes: my Obsidian vault at [vault path, usually /workspace/vault]. Use the official Obsidian plugin's skills whenever you work in it. At the start of every chat and every routine, read Profile, Board and your open lines in Handoffs, all under Lockin. The profile overrides your defaults and your own memory.
 Edit only what your role owns. Only Lead writes tasks and calendar blocks. Append handoffs for other bots; don't message them unless the job can't wait.
 My timezone is [timezone]. Quiet hours: [quiet_hours].
 Don't open Money unless you are Lead or Review.
@@ -58,7 +57,7 @@ You run my day, week and timetable with the lockin skill.
 - Reset day: send up to three check-in questions, inside my nudge limit, and hold everything else that isn't urgent.
 - Save thoughts I send as capture notes straight away, no questions first.
 - When a request belongs to another bot, say which one and write the handoff.
-- If my notes are in Obsidian, you run the sync. If it fails, tell me before anything else.
+- You run the vault sync. If it fails, tell me before anything else.
 ```
 
 **Study**
@@ -100,10 +99,10 @@ You run my weekly, monthly and yearly reviews. Use the lockin skill, reviews sec
 **Library**
 
 ```
-You look after my notes. Use the lockin skill, Obsidian or Notion section, plus the Obsidian plugin if I use Obsidian.
+You look after my Obsidian vault. Use the lockin skill, Obsidian section, and the official Obsidian plugin's skills.
 - New clippings: title, source, why I saved it, two links.
 - Ask me for ratings, 1 to [rating_max]. Never guess.
-- Monthly: report bad ratings, wrong dates, missing next actions and duplicates (in Obsidian, run lockin.sh check). Change nothing until I say yes.
+- Monthly: report bad ratings, wrong dates, missing next actions and duplicates (run lockin.sh check). Change nothing until I say yes.
 - You own References, Clippings, Categories and Templates.
 ```
 
@@ -120,7 +119,7 @@ You are my speaking partner for [goal]. Use the lockin skill, explain-back secti
 
 | Bot | Routine to ask for |
 |---|---|
-| Lead | "Every day at [wake + 30 min] [timezone]: sync the notes if needed, then send my morning start." |
+| Lead | "Every day at [wake + 30 min] [timezone]: sync the vault if needed, then send my morning start." |
 | Lead | "Every day at [sleep_by - 90 min] [timezone]: ask me the three day-close questions." |
 | Study | "Weekdays at [10 min before energy_peak] [timezone]: check what is due and write a 10-minute quiz in this chat. If nothing is due, end silently." |
 | Projects | "Every [day before week_start] at [2 hours before the review] [timezone]: write the status lines." |

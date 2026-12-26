@@ -8,15 +8,15 @@ Checked December 2026. Follow the app if it differs.
 - The dot can open separate threads, but a new task doesn't automatically get your full chat history. Every task must point to the profile.
 - It starts from your ChatGPT memory and keeps its own notes as well. You may only be able to clear those notes by deleting the dot, so keep private details out of them.
 - Custom Rules decide, for each kind of action, whether it acts, needs prior approval, asks first or hands it to you.
-- It can use skills stored on your computer only when local access is on. Install the plugin for your notes app, calendar and task app from the ChatGPT plugin directory. Obsidian has one that works in ChatGPT, Codex and dots.
-- Local access is off by default and needs the computer awake with the ChatGPT desktop app open. If your notes are in Obsidian and local access is off, see `shared-notes.md`. Notion doesn't need it.
+- It can use skills stored on your computer only when local access is on. Install the official **Obsidian** plugin from the ChatGPT plugin directory; it works in ChatGPT, Codex and dots. Add the plugins for your calendar and task app there too.
+- Local access is off by default and needs the computer awake with the ChatGPT desktop app open. If it is off, the dot needs another way to reach your vault: see `shared-notes.md`.
 - Its background research can read connected apps but not change anything.
 
 ## Set up the dot: send this once
 
 ```
 You are the Lead of my Lockin setup. Remember this as your standing job.
-My notes are in [notes_home], at [vault path or Lockin page]. Before any planning, study or review work, read my Lockin profile; it overrides defaults and your notes. If the lockin skill is available, use it.
+My notes are in my Obsidian vault [vault], at [vault path]. Use the official Obsidian plugin's skills whenever you work in it. Before any planning, study or review work, read my Lockin profile; it overrides defaults and your notes. If the lockin skill is available, use it.
 You work in modes. Name the mode at the top of each thread:
 - LEAD: my day, week, captures and decisions. Morning message under 120 words. Build my timetable every week from fixed hours, deadlines, goals and tasks; when something changes, rebuild only the rest of the week and show what moved. Log what I say I spent.
   Tasks go to [tasks_home]. Time blocks go to the "[calendar_name]" calendar in [calendar]; calendar writing: [calendar_write].

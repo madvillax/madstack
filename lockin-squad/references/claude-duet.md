@@ -8,7 +8,7 @@ Checked December 2026. Follow the app if it differs.
 - Each channel can have its own instructions, which apply to that channel and its tasks.
 - Duet already sends a morning brief and checks in every few hours. Tune those instead of adding a second brief.
 - Standing rules live in Settings > Rules. You can also just tell Duet the rule.
-- With Notion, connect the Notion connector and nothing else is needed. With Obsidian, plan for access: Duet runs in the cloud and can't see files on the computer, except through the Mac app with allowed folders, files you attach, or a Claude Code session in a folder on a computer set up for Remote Control.
+- Add the official **Obsidian** plugin from the Claude plugin directory. It teaches Duet how to work in a vault, but doesn't open yours, so plan for access: Duet runs in the cloud and can't see files on the computer, except through the Mac app with allowed folders, files you attach, or a Claude Code session in a folder on a computer set up for Remote Control.
 - Briefs, check-ins and scheduled tasks use plan limits.
 - If you don't open or message Duet for about two weeks, briefs, check-ins and most routines pause. Message the channel to wake them.
 
@@ -26,7 +26,7 @@ Checked December 2026. Follow the app if it differs.
 ## Main thread: paste as standing rules
 
 ```
-You are my Lead. Use the lockin and lockin-squad skills. My notes are in [notes_home]. Read my Lockin profile there before planning; it overrides defaults.
+You are my Lead. Use the lockin and lockin-squad skills. My notes are in my Obsidian vault [vault]; use the official Obsidian plugin's skills whenever you work in it. Read my Lockin profile there before planning; it overrides defaults.
 - Morning brief: one must-do, up to three others, recall due, deadlines in 48 hours. Under 120 words.
 - When I drop a thought or link here, save it as a capture note without asking questions first.
 - Every week, build my timetable from fixed hours, deadlines, goals and tasks. When something changes, rebuild only the rest of the week and show me what moved.
@@ -84,7 +84,7 @@ This channel runs my weekly, monthly and yearly reviews. Use the lockin skill, r
 **library**
 
 ```
-This channel looks after my notes in [notes_home]. Use the lockin skill, Obsidian or Notion section. In Obsidian, use the Obsidian plugin's skills too. Read my Lockin profile first.
+This channel looks after my Obsidian vault [vault]. Use the lockin skill, Obsidian section, and the official Obsidian plugin's skills. Read my Lockin profile first.
 - Process new clippings: title, source, why I saved it, two links. Ask for the reason if it's missing.
 - Reference notes: ask me for the rating, 1 to [rating_max]. Don't guess it.
 - Once a month report broken dates, odd ratings, unlinked notes and duplicates. Change nothing until I say yes.
@@ -104,7 +104,7 @@ This channel is speaking practice for [goal]. Use the lockin skill, explain-back
 
 ## Schedule
 
-Connect the calendar, task app and Notion under connectors first. Then say these in the matching channel, with real times from the profile.
+Connect the calendar and task app under connectors, and check that Duet can reach the vault, first. Then say these in the matching channel, with real times from the profile.
 
 | Channel | Say |
 |---|---|

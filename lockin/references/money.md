@@ -9,7 +9,7 @@ Only when `money: on`. It answers three questions: where did it go, what is left
 3. A monthly limit for each. If they don't know, log for one month first and set limits from what really happened.
 4. Regular payments: name, amount, day, category.
 
-Obsidian or a folder: `lockin.sh init VAULT --money` adds `Money/Budget.md`. Expenses go into `Money/2026-12 Money.md`, one file a month. In Notion: the Expenses and Budget databases, on a private page.
+`lockin.sh init VAULT --money` adds `Money/Budget.md`. Expenses go into `Money/2026-12 Money.md`, one file a month.
 
 ## Log
 
@@ -40,5 +40,5 @@ Total out against last month, the three biggest changes, limits that were wrong,
 
 - Never store bank, card, UPI or account numbers, passwords or one-time codes. If the user pastes one, don't save it, and say why.
 - Don't copy amounts into your own memory or into other notes. Reviews may show totals, not single purchases.
-- Any AI that can read the notes can read this too. A user who doesn't want that can keep `Money/` out of syncing, or on a Notion page that isn't shared.
+- Any AI that can read the notes can read this too. A user who doesn't want that can keep `Money/` out of syncing.
 - For loans, tax, investing or debt trouble, help them list facts and questions, and suggest a qualified adviser. Don't recommend products.
