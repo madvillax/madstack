@@ -4,7 +4,7 @@ Do this only if the user already pays for more than one, or one of them does som
 
 ## Rules
 
-1. **One Lead on one platform.** Turn off proactive briefs and check-ins on the others, or the user gets three morning messages.
+1. **One Main on one platform.** Turn off proactive briefs and check-ins on the others, or the user gets three morning messages.
 2. **Split by role, never by day.** A role lives on one platform, so its files have one owner.
 3. **No direct talk between platforms.** They communicate through Lockin Handoffs only.
 4. **One vault, with the official Obsidian skills on every platform.** Each platform may reach the vault in its own way (`shared-notes.md`), but sync it with one service only, and test a write from each platform.
@@ -17,13 +17,14 @@ Match the role to the access it needs, not to a brand:
 
 | Role | Needs | So prefer the platform that |
 |---|---|---|
-| Lead | Calendar, task app, email, reliable notifications | the user already opens every morning |
-| Study | Writing notes, and the script if possible | can run shell commands |
-| Projects | The tools where the work and meetings happen | is connected to those tools |
-| Library | Many file edits, web reading | has a lasting computer or local folder access |
-| Review | Reading a lot of notes, careful questions | the user enjoys talking to |
+| Main | Reliable notifications, reading a lot of notes | the user already opens every morning |
+| Scheduler | Calendar, task app | has connectors for both |
+| Librarian | Many file edits, web reading | has a lasting computer or local folder access |
+| Orchestrator | Email, web, code sessions, long background work | can run code and work while the user is away |
+| Social | Writing in the user's voice; social accounts if wanted | the user enjoys talking to |
+| Tester | Good questions, voice, and the script if possible | can run shell commands, or has good voice chat |
 
-Example for a student who builds software, with two platforms: **Duet** for Lead, Projects and Review (one shared memory, calendar and email connected); **Grok Bot** for Study and Library (the vault synced to its cloud computer). A dot could replace either side. Try it for two weeks and move a role if it doesn't fit.
+Example for a student who builds software, with two platforms: **Duet** for Main, Scheduler, Social and Tester (one shared memory, calendar connected); **Grok Bot** for Librarian and Orchestrator (the vault synced to its cloud computer). A dot could replace either side. Try it for two weeks and move a role if it doesn't fit.
 
 ## Moving a role
 
@@ -35,4 +36,4 @@ Example for a student who builds software, with two platforms: **Duet** for Lead
 
 ## When agents disagree
 
-The profile wins over any agent's memory. The file's owner wins over a visitor. The user wins over everyone. If the answer isn't in the notes, the Lead asks one question and writes the answer into the profile, so it is never asked again.
+The profile wins over any agent's memory. The file's owner wins over a visitor. The user wins over everyone. If the answer isn't in the notes, Main asks one question and writes the answer into the profile, so it is never asked again.

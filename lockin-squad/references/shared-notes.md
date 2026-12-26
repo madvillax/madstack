@@ -28,15 +28,16 @@ The official `obsidian-headless` skill has every command. For a team, do it in t
 4. `ob sync-setup --vault "NAME" --path /workspace/vault --device-name "agents"`. Use a path that the platform keeps between sessions.
 5. For the first days, set `ob sync-config --path /workspace/vault --mode pull-only`, so agents can read but their edits don't reach the user. Change to `bidirectional` when the user trusts the setup.
 6. Exclude private folders: `ob sync-config --path /workspace/vault --excluded-folders "Private"`. Add `Money` to that list if the user doesn't want agents to see spending; then nobody can log expenses for them there. Excluding is stronger than asking an agent not to look.
-7. Run `ob sync --path /workspace/vault` before and after each job, or leave one `--continuous` process running. One agent, the Lead, looks after this.
+7. Run `ob sync --path /workspace/vault` before and after each job, or leave one `--continuous` process running. One agent, Librarian, looks after this.
 
 In `pull-only` mode, never say a note has been saved to the vault.
 
 ## Tasks and calendar
 
-- Connect the task app and the calendar on the Lead's platform only. Other agents may get read access to the calendar, but not write access.
+- Connect the task app and the calendar on Scheduler's platform only. Other agents may get read access to the calendar, but not write access.
+- Connect email and code tools where Orchestrator runs, and social accounts only where Social runs. Give no agent more access than its role needs.
 - The user creates a calendar called "Lockin" (or the name in `calendar_name`).
-- **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let the Lead write to Google Calendar; the blocks then show in Apple Calendar.
+- **Apple Calendar:** cloud agents often can't reach it. Check the platform's connector list first. If it isn't there, add a Google account to the iPhone or Mac calendar and let Scheduler write to Google Calendar; the blocks then show in Apple Calendar.
 - **Apple Reminders:** the Claude app on iPhone or iPad can add items when the user asks there. Don't count on scheduled cloud runs reaching it. If tasks must appear on their own, pick a task app with a connector.
 
 ## Writing safely
