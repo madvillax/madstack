@@ -2,45 +2,44 @@
   <img src="assets/madstack.png" alt="madstack" width="100%">
 </p>
 
-Skills I've built to get the most out of my AI agents. Each one is a folder of plain Markdown in the open Agent Skills format, so it works with Claude, ChatGPT, Codex, Grok Bot and any other app that supports skills.
+Skills that let one always-on AI assistant run your week. Made for **Claude Duet**, **Grok Bot** and **ChatGPT dots**: assistants that work on a schedule and message you first.
+
+You need just one of them, and both skills:
 
 | Skill | What it does |
 |---|---|
-| [**autopilot**](autopilot/SKILL.md) | Plans your week, helps you study, and keeps you following through. Your notes stay in your own Obsidian vault. |
-| [**flightcrew**](flightcrew/SKILL.md) | Splits autopilot across six agents that share one vault, so each has a clear job and they don't talk over each other. |
+| [**autopilot**](autopilot/SKILL.md) | **How** things are done: planning your week, studying, meetings, money and reviews. Your notes stay in your own Obsidian vault. |
+| [**flightcrew**](flightcrew/SKILL.md) | **Who** does it and **when**: gives your assistant six roles, a schedule for each, and one limit on messages, so it works while you're away without spamming you. |
 
 ## Install
 
-You need [Obsidian](https://obsidian.md) and two sets of skills: Obsidian's own, and these.
+You need [Obsidian](https://obsidian.md), the official Obsidian skills, and these two.
 
-**1. The official Obsidian skills.** They teach your AI how to read and write a vault properly. Autopilot uses them for all its vault work.
+**1. The official Obsidian skills.** They teach your assistant how to read and write a vault properly.
 
-| Your AI | How to add them |
+| Your assistant | How to add them |
 |---|---|
-| Claude | Add **Obsidian** from the Claude plugin directory |
-| Claude Code | `claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
-| ChatGPT, Codex, dots | Add **Obsidian** from the ChatGPT plugin directory |
-| Everything else | `npx skills add https://github.com/obsidianmd/obsidian-skills` |
+| Claude Duet | Add **Obsidian** from the Claude plugin directory |
+| Grok Bot | Add **Obsidian for Grok Bot** from its plugin page |
+| ChatGPT dots | Add **Obsidian** from the ChatGPT plugin directory |
 
-Cursor, Grok Bot, Antigravity, Hermes, Kiro and OpenClaw have their own Obsidian plugin too. See [Obsidian's install guide](https://github.com/obsidianmd/obsidian-skills#installation).
+If a step has changed, see [Obsidian's install guide](https://github.com/obsidianmd/obsidian-skills#installation).
 
-**2. These skills.**
+**2. autopilot and flightcrew.** For Duet and dots, [download this repo](https://github.com/madvillax/madstack/archive/refs/heads/main.zip), unzip it, and make one ZIP of the `autopilot` folder and one of the `flightcrew` folder.
 
-```bash
-npx skills add madvillax/madstack
-```
+| Your assistant | How to add them |
+|---|---|
+| Claude Duet | In Claude, open **Plugins**, choose **Add**, and upload each ZIP |
+| Grok Bot | Send it: "Save the autopilot and flightcrew folders from github.com/madvillax/madstack as two private skills, with all their files." Then check **Connect apps**, under **Private skills** |
+| ChatGPT dots | In ChatGPT, open **Plugins**, then **Skills**, choose **Add**, and upload each ZIP. OpenAI lists this for Business, Enterprise, Healthcare and Edu plans |
 
-Just want one? Add its name:
+Can't add skills on your plan? The text you paste in step 3 still carries the essentials.
 
-```bash
-npx skills add madvillax/madstack --skill autopilot
-```
-
-You can also copy a folder into wherever your agent keeps its skills. If your app doesn't support skills, paste in `autopilot/SKILL.md` and `autopilot/references/onboarding.md` as custom instructions.
+**3. Set it up.** Say **"Set up flightcrew for me."** Your assistant asks how you like to work, then gives you the text and schedules for [Claude Duet](flightcrew/references/claude-duet.md), [Grok Bot](flightcrew/references/grok-bot.md) or [ChatGPT dots](flightcrew/references/chatgpt-dots.md). You can also open that page and paste it yourself.
 
 ## autopilot
 
-Say **"set me up"** first. It asks which vault, calendar and task app you use and how you like to work, saves the answers to a profile, and follows them from then on.
+During setup it asks which vault, calendar and task app you use and how you like to work. It saves the answers to a profile and follows them from then on. Say **"change my settings"** any time.
 
 After that, just talk to it:
 
@@ -68,7 +67,7 @@ sh autopilot/scripts/autopilot.sh                 # every command
 
 ## flightcrew
 
-Six agents that work together through your vault. Start with Main, Scheduler and Librarian, then add the rest.
+Six roles inside your one assistant. You don't create six assistants. Start with Main, Scheduler and Librarian, then add the rest.
 
 | Role | Job |
 |---|---|
@@ -79,9 +78,15 @@ Six agents that work together through your vault. Start with Main, Scheduler and
 | **Social** | People, events, social media and your budget |
 | **Tester** | Teaches you, quizzes you, and runs weekly and monthly tests |
 
-They pass work to each other through one shared list. Nothing gets sent, posted, paid for, deleted or merged without your yes.
+The roles pass work to each other through one shared list in your vault. Nothing gets sent, posted, paid for, deleted or merged without your yes.
 
-It comes with ready-to-paste instructions for [Claude Duet](flightcrew/references/claude-duet.md), [Grok Bot](flightcrew/references/grok-bot.md), [ChatGPT dots](flightcrew/references/chatgpt-dots.md), or [a mix of them](flightcrew/references/mixed.md). Install `autopilot` too, because it holds the methods.
+| Your assistant | Where the six roles live |
+|---|---|
+| [Claude Duet](flightcrew/references/claude-duet.md) | Main is the main thread, the others are channels |
+| [Grok Bot](flightcrew/references/grok-bot.md) | One bot plays all six, each with its own routines |
+| [ChatGPT dots](flightcrew/references/chatgpt-dots.md) | One dot plays all six, each in its own thread |
+
+Already use more than one? See [a mix of them](flightcrew/references/mixed.md).
 
 ## Credits
 
