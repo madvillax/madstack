@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+  html, body { margin: 0; height: 100%; background: {{colour}}; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  button { position: fixed; right: 16px; top: 16px; min-width: 88px; min-height: 44px; border: 0; border-radius: 22px; background: #fff; color: #111; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #5b7cff; outline-offset: 3px; }
+  [hidden] { display: none; }
+  #fail { position: fixed; inset: 0; margin: auto; height: max-content; padding: 24px; color: #fff; font: 16px system-ui, sans-serif; text-align: center; }
+  body.scroll { height: 400vh; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas role="img" aria-label="{{label}}"></canvas>
+<button id="play" type="button" hidden>Pause</button>
+<p id="fail" role="alert" hidden></p>
+<script type="module" src="./stage.js"></script>
+</body>
+</html>
