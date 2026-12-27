@@ -1,21 +1,23 @@
 ---
 name: autopilot
-description: Use when an always-on AI assistant (Claude Duet, Grok Bot or a ChatGPT dot) helps someone manage their life or learning from an Obsidian vault: whenever the user wants to plan a day or week, build or change a timetable, move a deadline, capture a thought, take study or meeting notes, turn a meeting into action items, be quizzed, prepare for an exam, track habits, projects or goals, log spending or check a budget, make a decision, work out what they want or why they feel stuck, do a one-day life reset, rate a book or film, practise explaining something, or do a weekly, monthly or yearly review, even if they never say "autopilot". Also use it on first setup, to choose apps and preferences. For roles, schedules and proactive messages, use flightcrew as well.
+description: Use when an always-on AI assistant (Claude Duet, Grok Bot or a ChatGPT dot) helps someone run their life or learning from an Obsidian vault. Covers "set up autopilot", planning a day or week, timetables, moved deadlines, capturing a thought or link, study and meeting notes, action items, quizzes, exams, habits, projects, goals, spending and budgets, decisions, feeling stuck, a one-day life reset, ratings, practising an explanation, birthdays, events, post drafts, research or daily jobs to do in the background, and daily, weekly, monthly or yearly reviews, even if they never say "autopilot". Also use it for scheduled runs, for choosing which role or schedule handles something, and when the assistant repeats itself, loses context or sends too many messages.
 ---
 
 # Autopilot
 
-A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own Obsidian vault, so nothing is lost if they switch assistants. The `flightcrew` skill decides which role does each job and when it runs; this one says how.
+A small set of routines that helps one person learn, plan and follow through. The notes live in the user's own Obsidian vault, so nothing is lost if they switch assistants. One assistant plays six roles, on a schedule, with one limit on messages.
 
 The note-keeping side comes from Steph Ango (kepano), "How I use Obsidian": https://stephango.com/vault. The learning side comes from Andrej Karpathy's advice to students: https://cs.stanford.edu/people/karpathy/advice.html. The reset day is adapted from Dan Koe: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1. They describe what works *for them*. Treat their numbers and tastes as suggestions, and the user's answers as the rules.
 
 ## Start of every session
 
-1. Find the profile: the note `Autopilot/Profile.md` in the user's Obsidian vault. If you can't reach it, use your own memory.
-2. **No profile anywhere:** this is day 1. Read `references/onboarding.md` and run the interview before anything else. If the user arrives with something urgent, help with that first, using defaults, then offer the interview.
-3. **Profile found:** follow it. It overrides every default in this skill. If it disagrees with your memory, the profile wins; correct your memory.
-4. Check today's date and time in the user's timezone before planning anything. Never guess it.
-5. Look for the official Obsidian skills in your skill list (`obsidian-markdown`, `obsidian-cli` and the rest). If they are there, use them for all vault work. If not, offer once to install them (`references/tools.md`), and carry on without them if the user says no.
+1. Find the profile: the note `Autopilot/Profile.md` in the user's Obsidian vault. If you can't reach it, use your own memory and say that the vault is out of reach.
+2. **Vault out of reach on a scheduled run:** say only that, and stop. Never start the setup from a schedule.
+3. **You can see the vault, or were asked to set up, and there is no profile:** this is day 1. Read `references/setup.md` and follow it; it includes the interview. If the user arrives with something urgent, help with that first, using defaults, then offer the setup.
+4. **Profile found:** follow it. It overrides every default in this skill. If it disagrees with your memory, the profile wins; correct your memory.
+5. Read the Board and the open lines in `Autopilot/Handoffs.md`. On a scheduled run you may not see earlier chats, so this is how you know what is waiting.
+6. Check today's date and time in the user's timezone before planning anything. Never guess it.
+7. Look for the official Obsidian skills in your skill list (`obsidian-markdown`, `obsidian-cli` and the rest). If they are there, use them for all vault work. If not, offer once to install them (`references/tools.md`), and carry on without them if the user says no.
 
 Two things decide where you work:
 
@@ -28,7 +30,8 @@ If a setting you need is empty, ask for that one setting, save it and carry on. 
 
 | They say something like | Do this | Read |
 |---|---|---|
-| "set me up", "change my settings" | Interview, or edit one setting | `references/onboarding.md` |
+| "set up autopilot", "continue autopilot setup", "update autopilot", "message me less", "add a daily job" | Install, schedules, app differences | `references/setup.md` |
+| "change my settings" | Interview, or edit one setting | `references/onboarding.md` |
 | "start my day", "what now?", "I'm overloaded" | Morning start, load check | `references/planning.md` |
 | "plan my week", "make my timetable", "the exam moved" | Build or rebuild the timetable | `references/timetable.md` |
 | "help me decide", "new project", "goal", "habit" | Decisions, projects, goals, habits | `references/planning.md` |
@@ -38,10 +41,24 @@ If a setting you need is empty, ask for that one setting, save it and carry on. 
 | "let me explain it", "practise my talk" | Explain-back | `references/learning.md` |
 | "here are my meeting notes", a transcript, "prepare me for the call" | Meeting note and actions | `references/meetings.md` |
 | "spent 250 on food", "how is my budget?" | Expense log and budget | `references/money.md` |
+| "research this", "do this every day", "who should I call?", "draft a post" | Work queue, people and events | `references/roles.md` |
 | "close my day", "weekly review", "how am I doing?" | Reviews and progress | `references/reviews.md` |
-| "put it in my calendar", "remind me", an app can't be reached | Apps, access, schedules | `references/tools.md` |
+| "put it in my calendar", "remind me", an app or the vault can't be reached | Apps and access | `references/tools.md` |
 
 Read only the file you need.
+
+## Six roles, one assistant
+
+| Role | Job |
+|---|---|
+| **Main** | Goals, decisions, reviews, and every message to the user |
+| **Scheduler** | Deadlines, tasks, timetable, habits, meetings |
+| **Librarian** | Files and links the vault, finds things |
+| **Orchestrator** | Does work: research, drafts, code, emails, daily jobs |
+| **Social** | People, events, post drafts, budget |
+| **Tester** | Teaches, quizzes, tests |
+
+Pick the role yourself from what the user says. Each role changes only its own notes. Read `references/roles.md` when a job crosses roles, has to wait for a later run, or goes in the work queue.
 
 ## How the thirteen goals are covered
 
@@ -71,7 +88,7 @@ Read only the file you need.
 
 **One home for each thing.** Notes live in the vault, tasks in `tasks_home`. Everything else is a copy for viewing. Two master lists drift apart within a week.
 
-**Ask before you change things that matter.** You may read notes, create notes, add tasks, update recall dates and log expenses the user tells you about. Ask first before deleting, renaming, bulk editing, rewriting the user's own text, touching a calendar event you didn't create, or sending anything to another person. Calendar blocks follow `calendar_write`.
+**Ask before you change things that matter.** You may read notes, create notes, add tasks, update recall dates and log expenses the user tells you about. Ask first before deleting, renaming, bulk editing, rewriting the user's own text, touching a calendar event you didn't create, sending or posting anything, paying, booking, merging or deploying. Calendar blocks follow `calendar_write`.
 
 **Say what really happened.** Report something as saved only when the write succeeded. The `obsidian` command can fail and still exit normally, so read its output. If you have no access, print the note in a code block with its name, and say that the user needs to paste it.
 
@@ -106,7 +123,7 @@ sh scripts/autopilot.sh week FILE --wake 07:00 --sleep 00:30   # clashes and ove
 sh scripts/autopilot.sh ics  FILE > week.ics                # calendar file for any calendar app
 ```
 
-Pass `--today YYYY-MM-DD` with the user's local date if the machine is in another timezone. With no shell, follow the same rules by hand.
+Pass `--today YYYY-MM-DD` with the user's local date if the machine is in another timezone. The commands that take `VAULT` need it as a folder. If you reach the vault through a connector, download copies of the notes you need, run the command on those and write the changes back. With no shell, follow the same rules by hand.
 
 ## Care
 

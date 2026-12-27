@@ -2,46 +2,32 @@
   <img src="assets/madstack.png" alt="madstack" width="100%">
 </p>
 
-Skills that let one always-on AI assistant run your week. Made for **Claude Duet**, **Grok Bot** and **ChatGPT dots**: assistants that work on a schedule and message you first.
+**autopilot** turns one always-on AI assistant into someone who runs your week: it plans, reminds, quizzes, does background work and reviews how things went. It's made for **Claude Duet**, **Grok Bot** and **ChatGPT dots**, and your notes stay in your own [Obsidian](https://obsidian.md) vault.
 
-You need just one of them, and both skills:
+## Set up
 
-| Skill | What it does |
-|---|---|
-| [**autopilot**](autopilot/SKILL.md) | **How** things are done: planning your week, studying, meetings, money and reviews. Your notes stay in your own Obsidian vault. |
-| [**flightcrew**](flightcrew/SKILL.md) | **Who** does it and **when**: gives your assistant six roles, a schedule for each, and one limit on messages, so it works while you're away without spamming you. |
+Copy this and send it to your Duet, Grok Bot or dot. It's the same for all three. Your assistant does the rest.
 
-## Install
+```
+Set yourself up as my Autopilot. I've chosen this skill and I want you to install it and follow its setup guide:
+https://github.com/madvillax/madstack/tree/main/autopilot
+(everything in one ZIP: https://github.com/madvillax/madstack/archive/refs/heads/main.zip)
 
-You need [Obsidian](https://obsidian.md), the official Obsidian skills, and these two.
+1. Read autopilot/SKILL.md, then autopilot/references/setup.md.
+2. Save the whole autopilot folder as a skill called "autopilot", with all its files. If you can't save skills yourself, use the fallback in setup.md.
+3. Follow setup.md to the end: ask me the setup questions, connect my Obsidian vault, calendar and task app, save your standing instructions, and create your schedules.
 
-**1. The official Obsidian skills.** They teach your assistant how to read and write a vault properly.
+Do everything you can yourself. Ask me only for answers, sign-ins and approvals. Show me the standing instructions and schedules once before you save them. Never ask for a password in chat.
+When you finish, tell me what works, what doesn't, and the one thing I should do next.
+```
 
-| Your assistant | How to add them |
-|---|---|
-| Claude Duet | Add **Obsidian** from the Claude plugin directory |
-| Grok Bot | Add **Obsidian for Grok Bot** from its plugin page |
-| ChatGPT dots | Add **Obsidian** from the ChatGPT plugin directory |
+It asks about five minutes of questions, then helps you connect your vault, calendar and task app. You do the sign-ins and approve the plan once.
 
-If a step has changed, see [Obsidian's install guide](https://github.com/obsidianmd/obsidian-skills#installation).
+**You need:** a plan that includes Duet, Grok Bot or a dot, and an Obsidian vault it can reach. These assistants run in the cloud, so they can't see a vault that is only on your laptop. Setup helps you pick a way that works for your app: a cloud drive or access to your computer for Duet and dots, Obsidian Sync for Grok Bot. Wait for its advice before paying for anything. The schedules start once that works.
 
-**2. autopilot and flightcrew.** For Duet and dots, [download this repo](https://github.com/madvillax/madstack/archive/refs/heads/main.zip), unzip it, and make one ZIP of the `autopilot` folder and one of the `flightcrew` folder.
+**To update later,** say "update autopilot". If your app can't save skills, it reads this page each time and gets updates by itself.
 
-| Your assistant | How to add them |
-|---|---|
-| Claude Duet | In Claude, open **Plugins**, choose **Add**, and upload each ZIP |
-| Grok Bot | Send it: "Save the autopilot and flightcrew folders from github.com/madvillax/madstack as two private skills, with all their files." Then check **Connect apps**, under **Private skills** |
-| ChatGPT dots | In ChatGPT, open **Plugins**, then **Skills**, choose **Add**, and upload each ZIP. OpenAI lists this for Business, Enterprise, Healthcare and Edu plans |
-
-Can't add skills on your plan? The text you paste in step 3 still carries the essentials.
-
-**3. Set it up.** Say **"Set up flightcrew for me."** Your assistant asks how you like to work, then gives you the text and schedules for [Claude Duet](flightcrew/references/claude-duet.md), [Grok Bot](flightcrew/references/grok-bot.md) or [ChatGPT dots](flightcrew/references/chatgpt-dots.md). You can also open that page and paste it yourself.
-
-## autopilot
-
-During setup it asks which vault, calendar and task app you use and how you like to work. It saves the answers to a profile and follows them from then on. Say **"change my settings"** any time.
-
-After that, just talk to it:
+## What you can say
 
 | Say | Get |
 |---|---|
@@ -55,6 +41,27 @@ After that, just talk to it:
 
 It asks before deleting, sending or rewriting anything of yours, and it keeps nudges to the limit you set.
 
+## What it does on its own
+
+One assistant plays six roles, so each kind of work has its own rules and notes:
+
+| Role | Job |
+|---|---|
+| **Main** | Goals, decisions and reviews. The one that messages you |
+| **Scheduler** | Deadlines, tasks, timetable, calendar and meetings |
+| **Librarian** | Keeps your vault filed, linked and easy to search |
+| **Orchestrator** | Does the work: research, code, drafts, emails and daily jobs |
+| **Social** | People, events, social media and your budget |
+| **Tester** | Teaches you, quizzes you, and runs weekly and monthly tests |
+
+It starts with four schedules: a morning message, a short check-in at the end of the day, tomorrow's plan, and a weekly review. Quizzes, tests and background jobs come later, when you want them.
+
+Nothing gets sent, posted, paid for, deleted or merged without your yes.
+
+## How it's built
+
+[`autopilot`](autopilot/SKILL.md) is a folder of plain Markdown in the open Agent Skills format. The assistant opens only the page it needs: [setup](autopilot/references/setup.md), [roles](autopilot/references/roles.md), or a method such as [timetables](autopilot/references/timetable.md) or [learning](autopilot/references/learning.md).
+
 ### Helper script
 
 Dates, clashes and sums are easy for an AI to get wrong, so [`autopilot.sh`](autopilot/scripts/autopilot.sh) does them. It needs only a shell and `awk`, and runs on macOS, Linux, WSL and Git Bash.
@@ -64,29 +71,6 @@ sh autopilot/scripts/autopilot.sh init ~/Notes    # add starter files, never ove
 sh autopilot/scripts/autopilot.sh due ~/Notes     # what to recall today
 sh autopilot/scripts/autopilot.sh                 # every command
 ```
-
-## flightcrew
-
-Six roles inside your one assistant. You don't create six assistants. Start with Main, Scheduler and Librarian, then add the rest.
-
-| Role | Job |
-|---|---|
-| **Main** | Manages the others, and runs your goals, decisions and reviews. The one that messages you |
-| **Scheduler** | Deadlines, tasks, timetable, calendar and meetings |
-| **Librarian** | Keeps your Obsidian vault filed, linked and easy to search |
-| **Orchestrator** | Does the work: research, code, drafts, emails and daily jobs |
-| **Social** | People, events, social media and your budget |
-| **Tester** | Teaches you, quizzes you, and runs weekly and monthly tests |
-
-The roles pass work to each other through one shared list in your vault. Nothing gets sent, posted, paid for, deleted or merged without your yes.
-
-| Your assistant | Where the six roles live |
-|---|---|
-| [Claude Duet](flightcrew/references/claude-duet.md) | Main is the main thread, the others are channels |
-| [Grok Bot](flightcrew/references/grok-bot.md) | One bot plays all six, each with its own routines |
-| [ChatGPT dots](flightcrew/references/chatgpt-dots.md) | One dot plays all six, each in its own thread |
-
-Already use more than one? See [a mix of them](flightcrew/references/mixed.md).
 
 ## Credits
 

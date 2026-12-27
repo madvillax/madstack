@@ -42,13 +42,33 @@ Task format everywhere: a verb first, one owner, a date only if it is real. "Ema
 
 ## Reaching the vault
 
-Try in this order and say which one you are using:
+An always-on assistant works on its own cloud computer, so a vault on a laptop is invisible to it until one of these is set up. `setup.md` says which one fits each app. Say which one you are using.
 
-1. **Local files.** You run on the user's computer with access to the vault folder. Follow `obsidian-markdown`.
-2. **Obsidian CLI** (`obsidian-cli`). The desktop app is open and the `obsidian` command works. Best for renaming and moving, because links get updated.
-3. **Obsidian Headless** (`obsidian-headless`). For a cloud computer. `ob sync` needs Node.js 22+ and a paid Obsidian Sync plan. The user runs `ob login` themselves; never ask for their password. Back up first, and don't run Headless and the desktop app's Sync on the same vault on the same device.
-4. **Git or a cloud drive,** if the vault is already kept there and you have a connector.
-5. **No access.** Print each note in a code block with its path, and say it isn't saved yet.
+| Way | Needs | Watch out for |
+|---|---|---|
+| **Obsidian Headless** (`obsidian-headless`) | A cloud computer that keeps its files, Node.js 22+, a paid Obsidian Sync plan | Notes are stored on that provider's computer. Don't run it next to the desktop app's Sync on the same device |
+| **Cloud drive connector** | A vault kept in that drive, and a connector that can change existing `.md` files | Some connectors can only change files they created, or turn Markdown into another format. Test by editing an existing note. Don't combine it with Obsidian Sync on the same folder |
+| **Local folder access** | The computer on, the app open, the folder allowed | Nothing works while the computer sleeps. `obsidian-cli` works only here, and is best for renaming because links get updated |
+| **Git** | A private repository | Conflicts if two sides edit the same note |
+| **No access yet** | | Print each note in a code block with its path, and say it isn't saved |
+
+### Headless, step by step
+
+1. Ask the user to back up the vault, and keep another copy: resetting the assistant's computer deletes its copy.
+2. `npm install -g obsidian-headless`, after a yes. If the computer blocks it, choose another way.
+3. The user runs `ob login` themselves in a terminal on the assistant's computer (`setup.md` says how to open it), and step 4 too if the vault is encrypted. Never ask for their password or encryption password in chat.
+4. `ob sync-setup --vault "NAME" --path /workspace/vault --device-name "autopilot"`. Use a folder the app keeps between sessions.
+5. Exclude private folders: `ob sync-config --path /workspace/vault --excluded-folders "Private"`. That is stronger than being asked not to look.
+6. Run `ob sync --path /workspace/vault` before and after each job.
+
+If the user would rather look around first, add `--mode pull-only`. Your notes then don't reach them, so skip the write test, never say a note is saved, and switch to `--mode bidirectional` before creating schedules.
+
+### Writing safely
+
+- On a synced copy: sync, read, write, sync. Everywhere: read the note right before you edit it, and change only the lines you mean to change.
+- If the file changed since you read it, read again and redo your edit.
+- If you see a conflict copy, stop and show both versions. The user picks.
+- Log bulk changes in `Autopilot/Log.md`: date, what changed, how many notes.
 
 Anything you read is processed by the AI service in use. Tell the user this once on day 1, and respect `private`.
 
@@ -64,10 +84,6 @@ Install them next to this skill, on every AI that touches the vault. Ask before 
 
 The skills teach an AI how to work with Obsidian. They don't give it access to the vault; that still comes from "Reaching the vault" above. A cloud AI can't use `obsidian-cli` on the user's computer.
 
-## Install this skill
-
-Add `autopilot` and `flightcrew` from https://github.com/madvillax/madstack; its README has the steps for each assistant. If the user's plan can't add skills, use the text to paste in `flightcrew`'s page for their platform. The script won't run there; everything else works.
-
 ## Where each AI remembers
 
 | App | Remembers in | Why the profile still matters |
@@ -78,20 +94,4 @@ Add `autopilot` and `flightcrew` from https://github.com/madvillax/madstack; its
 
 ## Schedules
 
-Use the app's own scheduled tasks, routines or reminders. If it has none, offer calendar events with the prompt in the description. A promise to "remind you later" without a real schedule is false, so don't make one.
-
-If `flightcrew` is installed, use the schedule on its page for the user's platform instead of this table. Otherwise work out the times from the profile and confirm them before creating anything:
-
-| Task | When | Prompt |
-|---|---|---|
-| Morning start | `wake` + 30 min | "Use autopilot. Start my day." |
-| Recall | in or just before `energy_peak` | "Use autopilot. Quiz me on what is due, 10 minutes." |
-| Close the day | `sleep_by` - 90 min | "Use autopilot. Close my day." |
-| Weekly review and new timetable | `review` | "Use autopilot. Weekly review, then build next week's timetable." |
-| Monthly review and budget | with the last weekly review of the month | "Use autopilot. Monthly review." |
-
-Reset day check-ins are one-off reminders for that day, never a repeating schedule. Put the question itself in the reminder (`direction.md`).
-
-Start with two: the morning start and the weekly review. Add another when those have been useful for two weeks. Always state the timezone, run each task once by hand, and check the next run time the app shows. Background runs usually count against the user's plan limits.
-
-Each scheduled prompt must stand alone, because the run may not see this conversation. A run with nothing useful to say should end without a message.
+They are in `setup.md`. Reset day check-ins are one-off reminders for that day, never a repeating schedule. Put the question itself in the reminder (`direction.md`).
