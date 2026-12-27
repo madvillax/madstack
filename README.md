@@ -91,7 +91,7 @@ Three tools, one job each:
 
 | Tool | Job |
 |---|---|
-| **Baku** (Blender without a window) | Builds, lights and films a shot |
+| **[Baku](https://anoma.ly/baku/)** (Blender without a window) | Builds, lights and films a shot |
 | **[Three.js](https://threejs.org)** | Runs the same shot live on a web page: drag to turn it, or let scrolling play it |
 | **[Bloodshot](https://github.com/anomalyco/bloodshot)** | Cuts shots into one film, sets the loudness and checks for unsafe flashing |
 
@@ -109,7 +109,7 @@ https://github.com/madvillax/madstack/tree/main/madstack-x-baku
 4. If Baku is there, make the "mark" shot with my name as the word, and show me the sheet.
 ```
 
-**You need:** Baku (the `ba` command) and FFmpeg to make shots, Node.js 22 or newer, and Bloodshot for films. Chrome is only needed to film web scenes. It was built and tested on a Mac with an M4 chip.
+**You need:** [Baku](https://anoma.ly/baku/) (the `ba` command) and FFmpeg to make shots, Node.js 22 or newer, and Bloodshot for films. Chrome is only needed to film web scenes. It was built and tested on a Mac with an M4 chip.
 
 ## What you can ask for
 
@@ -134,4 +134,4 @@ Autopilot builds on:
 - **Andrej Karpathy**, [advice to students](https://cs.stanford.edu/people/karpathy/advice.html), for studying and exams
 - **Dan Koe**, [How to fix your entire life in 1 day](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), for the reset day
 
-madstack × Baku runs on Baku, [Three.js](https://github.com/mrdoob/three.js) (MIT), [Bloodshot](https://github.com/anomalyco/bloodshot) (MIT) and [FFmpeg](https://ffmpeg.org). They are separate tools and are not included here.
+madstack × Baku runs on [Baku](https://anoma.ly/baku/), [Three.js](https://github.com/mrdoob/three.js) (MIT), [Bloodshot](https://github.com/anomalyco/bloodshot) (MIT) and [FFmpeg](https://ffmpeg.org). They are separate tools and are not included here.
