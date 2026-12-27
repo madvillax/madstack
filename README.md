@@ -9,6 +9,22 @@ Two skills for AI agents:
 | [**autopilot**](#autopilot) | Runs your week from your notes | Claude Duet, Grok Bot, ChatGPT dots |
 | [**madstack-x-baku**](#madstack--baku) | Makes 3D shots, live web scenes and short films from code | A coding agent on your own computer, such as Claude Code or Codex |
 
+## Install
+
+With [`npx skills`](https://github.com/vercel-labs/skills) (needs [Node.js](https://nodejs.org)):
+
+```bash
+npx skills add madvillax/madstack --skill madstack-x-baku -g
+```
+
+```bash
+npx skills add madvillax/madstack --skill autopilot -g
+```
+
+Add `-a claude-code` (or another agent's name) to choose where it goes. `-g` makes the skill work in every project; leave it out to install only in the current folder. To update later, run `npx skills update -g`.
+
+This installs to agents on your own computer. Claude Duet, Grok Bot and ChatGPT dots run in the cloud, so set up autopilot there with [the prompt below](#set-up).
+
 # autopilot
 
 **autopilot** turns one always-on AI assistant into someone who runs your week: it plans, reminds, quizzes, does background work and reviews how things went. It's made for **Claude Duet**, **Grok Bot** and **ChatGPT dots**, and your notes stay in your own [Obsidian](https://obsidian.md) vault.
@@ -97,15 +113,22 @@ Three tools, one job each:
 
 ## Set it up
 
-Copy this and send it to your coding agent:
+Install it with one command:
+
+```bash
+npx skills add madvillax/madstack --skill madstack-x-baku -g
+```
+
+Or copy this and send it to your coding agent, which also checks your tools and makes a first shot:
 
 ```
 Install the madstack-x-baku skill for me. I've chosen it and I want you to set it up:
 https://github.com/madvillax/madstack/tree/main/madstack-x-baku
 
-1. Copy the whole madstack-x-baku folder, with all its files, into your skills folder (for Claude Code: ~/.claude/skills/).
+1. Run: npx skills add madvillax/madstack --skill madstack-x-baku -g -y
+   If that doesn't work, copy the whole madstack-x-baku folder, with all its files, into your skills folder (for Claude Code: ~/.claude/skills/).
 2. Read its SKILL.md, then run: node scripts/mx.mjs doctor
-3. Tell me what is missing and what each missing tool is for. Ask me before you install anything.
+3. Tell me what is missing and what each missing tool is for. Ask me before you install any of them. Baku is at https://anoma.ly/baku/
 4. If Baku is there, make the "mark" shot with my name as the word, and show me the sheet.
 ```
 
