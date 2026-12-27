@@ -10,7 +10,7 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 - Offer only what you can really do here. Check your connected apps first, then say what each choice needs.
 - Don't argue with an answer. You may add one useful fact, once, and then follow their choice.
 - Don't infer personal things from hints. Ask, or leave it empty.
-- After the last round, show the profile, ask what is wrong, and save it. Then test each app with one harmless item, such as a note called "Autopilot test", and do one useful thing straight away. If `flightcrew` is installed, carry on with its setup, so the roles and schedules start working.
+- After the last round, show the profile, ask what is wrong, and save it. On day 1, carry on with step 3 of `setup.md`, which connects and tests the apps.
 
 ## Round 1: your apps
 
@@ -25,9 +25,9 @@ The goal is to learn which apps the user lives in and what is personal, save it 
 Notes always live in Obsidian: files on the user's own computer that work offline and last. Two things to settle here:
 
 - **No vault yet:** they install Obsidian from https://obsidian.md and create one. If their notes are in another app, Obsidian's own Importer plugin can copy many formats in.
-- **Official Obsidian skills:** check that you have them. If not, offer the install for this app (`tools.md`). A cloud AI also needs a way to reach the vault, so set that up now.
+- **Official Obsidian skills:** check that you have them. If not, offer the install for this app (`tools.md`). Connecting them comes after the interview, in `setup.md`.
 
-If they chose a calendar, ask them to create one called "Autopilot" (or another name, saved in `calendar_name`) for your blocks. Then read `references/tools.md` for how to connect each choice.
+If they chose a calendar, ask them to create one called "Autopilot" (or another name, saved in `calendar_name`) for your blocks.
 
 ## Round 2: your day
 
@@ -111,10 +111,10 @@ These describe how memory and planning work, so they stay on unless the user tur
 
 ## Save it
 
-1. Write the profile from `assets/vault/Autopilot/Profile.md`. This is the source of truth.
+1. Write the profile from `assets/vault/Autopilot/Profile.md`. This is the source of truth. If you can't reach the vault yet, keep the answers in your memory and write the profile as soon as you can.
 2. Save a short copy in your own memory: name, timezone, sleep range, `vault`, `tasks_home`, `calendar`, rating scale, `ai_writing`, `nudges`, `quiet_hours`, and where the full profile is.
 3. Keep health, money, religion and other private details out of your own memory unless the user asks for them there. In the profile, write only the practical effect, such as "no tasks 13:00-14:00 on Friday".
-4. If you can't save to memory, say so, and offer the profile text to paste into the app's custom instructions.
+4. If you can't save to memory, say so, and keep the profile in the vault only.
 
 ## Later changes
 
