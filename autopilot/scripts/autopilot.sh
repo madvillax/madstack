@@ -385,7 +385,7 @@ cmd_week() {
     rows($0) {
       if (D < 0 || S < 0 || F < 0) { print "Can\047t read: " $0; probs++; next }
       if (F <= S) { print "Ends before it starts (split blocks that cross midnight): " $0; probs++; next }
-      if (T == "dropped" || T == "moved") next
+      if (T == "dropped" || T == "moved" || T == "missed") next
       n++; dd[n] = D; ss[n] = S; ff[n] = F; ww[n] = W; from[n] = c[2]; to[n] = c[3]
       days[D] = 1; if (lo == "" || D < lo) lo = D; if (D > hi) hi = D
       if (K == "fixed") fixed[D] += F - S
@@ -437,7 +437,7 @@ cmd_ics() {
     }
     function at(d, m,   x) { x = ds(d + int(m / 1440)); m %= 1440; gsub(/-/, "", x); return sprintf("%sT%02d%02d00", x, int(m / 60), m % 60) }
     BEGIN { put("BEGIN:VCALENDAR"); put("VERSION:2.0"); put("PRODID:-//autopilot//timetable//EN") }
-    rows($0) && D >= 0 && S >= 0 && F > S && T != "dropped" && T != "moved" && T != "done" && K != "sleep" {
+    rows($0) && D >= 0 && S >= 0 && F > S && T != "dropped" && T != "moved" && T != "missed" && T != "done" && K != "sleep" {
       if (ENVIRON["ALL"] != 1 && (K == "fixed" || K == "rest")) next
       put("BEGIN:VEVENT"); put("UID:" at(D, S) "-" (++u) "@autopilot"); put("DTSTAMP:" ENVIRON["STAMP"])
       put("DTSTART:" at(D, S)); put("DTEND:" at(D, F)); put("SUMMARY:" esc(W)); put("DESCRIPTION:autopilot " K); put("END:VEVENT")

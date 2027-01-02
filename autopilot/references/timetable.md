@@ -14,7 +14,7 @@ One row per block, in the Timetable section of the week note.
 ```
 
 - **Kind:** `fixed` (can't move), `deep` (needs a clear head), `light` (email, chores, recall), `rest`.
-- **Status:** empty, `done`, `moved` or `dropped`.
+- **Status:** empty (not known yet), `done`, `missed`, `moved` or `dropped`.
 - A block that crosses midnight becomes two rows, ending at 24:00 and starting at 00:00.
 - "What" names a result, not a subject: "exercises 1-12", not "study".
 
