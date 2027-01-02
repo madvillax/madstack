@@ -330,7 +330,7 @@ cmd_check() {
         else if (v[pf, "rating_max"] != "") bad(pf, "rating_max is not a whole number")
         k = split("timezone sleep_hours wake vault tasks_home calendar", want, " ")
         for (i = 1; i <= k; i++) if (v[pf, want[i]] == "") bad(pf, want[i] " is empty")
-      } else bad(pf, "missing, so run the day 1 interview")
+      } else bad(pf, "missing, so run the setup")
       for (p in path) {
         r = v[p, "rating"]
         if (r != "" && (r !~ /^[0-9]+$/ || r < 1 || r + 0 > top)) bad(p, "rating " r " is not a whole number from 1 to " top)
