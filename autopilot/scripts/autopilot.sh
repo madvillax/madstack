@@ -319,7 +319,7 @@ cmd_check() {
   count=$(($(notes -print | wc -l)))
   scan | COUNT=$count awk "$LIB$FACTS"'
     function bad(p, s) { sub(/^\.\//, "", p); msg[++m] = "- " p ": " s }
-    { path[$1] = 1; if ($2 ~ /^(created|start|end|due|reviewed|review|published)$/ && $3 != "" && day($3) < 0) dates[$1 ": " $2] = $3 }
+    { path[$1] = 1; if ($2 ~ /^(created|start|end|due|reviewed|review|published)$/ && $3 != "" && day($3) < 0 && $1 != "./Autopilot/Profile.md") dates[$1 ": " $2] = $3 }
     END {
       pf = "./Autopilot/Profile.md"; top = 5
       if (pf in path) {
