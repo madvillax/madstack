@@ -16,7 +16,7 @@ Offer once. If they say no, drop it until they raise it or the next yearly revie
 
 ## Ground rules
 
-- **Check first.** If the user seems to be in distress, in crisis or in an unsafe situation, don't start. Follow "Care" in `SKILL.md`. If a question turns heavy midway, stop, say that stopping is fine, and leave the plan for another day.
+- **Check first.** If the user seems to be in distress, in crisis or in an unsafe situation, don't start. Follow "Care" in the `autopilot` skill. If a question turns heavy midway, stop, say that stopping is fine, and leave the plan for another day.
 - **Every question can be skipped,** with no reason given.
 - **The user writes the answers.** This holds even when `ai_writing` is `draft` or `write`. You ask, wait, and may point out where two answers disagree. Don't suggest what they want from life.
 - **Look for patterns, not faults.** Avoiding something usually protects something. Ask what, without blame. Never call the user lazy, weak or broken.
@@ -37,7 +37,7 @@ One question at a time. Pen and paper is a good choice; the user can bring back 
 
 ## Check-ins (reset day only)
 
-Up to three short questions during the day, to catch drifting while it happens. They count towards `nudges`, never fall in `quiet_hours`, and avoid `fixed` blocks. If `nudges` is 0, skip them. Confirm the times first, and create real reminders (`tools.md`) that hold the question itself.
+Up to three short questions during the day, to catch drifting while it happens. They count towards `nudges`, never fall in `quiet_hours`, and avoid `fixed` blocks. If `nudges` is 0, skip them. Confirm the times first, and create real one-off reminders that hold the question itself.
 
 | Around | Ask |
 |---|---|
@@ -59,7 +59,7 @@ One line is enough for an answer, and no answer is fine too. Don't chase.
 
 ## The Direction page
 
-Save evening answers 3 to 7 on one page, in the user's words: `Autopilot/Direction.md` (from `assets/vault/Autopilot/Direction.md`). Edit it only with the user.
+Save evening answers 3 to 7 on one page, in the user's words: `Autopilot/Direction.md` (from `../../autopilot/assets/vault/Autopilot/Direction.md`). Edit it only with the user.
 
 | Part | Holds | Lives as |
 |---|---|---|
@@ -70,9 +70,9 @@ Save evening answers 3 to 7 on one page, in the user's words: `Autopilot/Directi
 | Daily | One to three small actions | Timetable blocks or a habit |
 | Won't trade | Lines I don't cross | Limits on every plan |
 
-If the user already has goals for the next three months, keep them and ask which ones serve the year. Pause the others only after a yes. Start one new habit at a time, as in `planning.md`.
+If the user already has goals for the next three months, keep them and ask which ones serve the year. Pause the others only after a yes. Start one new habit at a time, as in `aim`.
 
-Put tomorrow's actions into the timetable before the day ends. A reset with nothing on tomorrow's plan was only a nice conversation.
+Put tomorrow's actions into the timetable with `week` before the day ends. A reset with nothing on tomorrow's plan was only a nice conversation.
 
 ## Using it every week
 
