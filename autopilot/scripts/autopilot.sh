@@ -12,6 +12,7 @@ Work on the Obsidian vault (VAULT is its folder):
   init VAULT [--money]                     add the starter files, never overwrites
   due VAULT [--limit N]                    concepts to recall today
   grade VAULT "Note" forgot|hard|good|easy save a recall result and the next date
+                                           (--from N corrects a grade given today)
   check VAULT                              find bad ratings, dates and missing next actions
   rescale VAULT --from 7 --to 5 [--apply]  convert ratings, preview first
   spend VAULT AMOUNT CATEGORY [NOTE] [--in] log an expense, or income with --in
@@ -234,6 +235,7 @@ is_grade() { case $1 in forgot|hard|good|easy) ;; *) die "Grade must be forgot, 
 
 cmd_grade() {
   need $# 3; is_grade "$3"; open_vault "$1"
+  [ -z "$FROM" ] || whole "$FROM" || die "--from must be a whole number of days."
   notes -print | WANT=$2 awk "$LIB"'
     BEGIN { w = ENVIRON["WANT"]; sub(/\.[mM][dD]$/, "", w) }
     { r = $0; sub(/^\.\//, "", r); sub(/\.md$/, "", r); if (stem($0) == w || r == w) print }' > "$TMP/hit"
@@ -241,13 +243,14 @@ cmd_grade() {
     die "Need exactly one note called '$2'. Found: $(tr '\n' ' ' < "$TMP/hit")"
   fi
   file=$(cat "$TMP/hit")
-  scan | P=$file G=$3 awk "$LIB$FACTS"'
+  scan | P=$file G=$3 OLD=$FROM awk "$LIB$FACTS"'
     END {
       p = ENVIRON["P"]; g = ENVIRON["G"]; exams()
-      n = nextiv(int(v[p, "interval"] + 0), g); d = today + n; e = exam_for(p); why = ""
+      old = ENVIRON["OLD"] == "" ? int(v[p, "interval"] + 0) : ENVIRON["OLD"] + 0
+      n = nextiv(old, g); d = today + n; e = exam_for(p); why = ""
       if (e && d >= e) { d = e - 1; if (d < today) d = today; n = d - today; if (n < 1) n = 1; why = " (pulled forward, exam on " ds(e) ")" }
       printf "reviewed: %s\ninterval: %d\ndue: %s\nrecall: %s\n", ds(today), n, ds(d), g
-      printf "%s: %s, next on %s%s\n", stem(p), g, ds(d), why
+      printf "%s: %s, next on %s%s. To change this grade today, add --from %d\n", stem(p), g, ds(d), why, old
     }' > "$TMP/new"
   set_props "$file" "$(head -n 4 "$TMP/new")"
   tail -n 1 "$TMP/new"
