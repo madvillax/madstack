@@ -1,0 +1,7 @@
+{
+  "name": "autopilot",
+  "version": "2.0.0",
+  "description": "14 commands that run your week from your own Obsidian vault: plan, save, study, decide and review.",
+  "author": { "name": "madvillax", "url": "https://github.com/madvillax" },
+  "homepage": "https://github.com/madvillax/madstack#autopilot"
+}
